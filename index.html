@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GabriTombola</title>
+<meta name="claude:search" content="Gioco della tombola in italiano da fare in gruppo: ognuno crea le proprie cartelle con i numeri che vuole, il presentatore a cartone estrae i numeri da 1 a 90 con i nomi della smorfia napoletana, i giocatori segnano a mano e chiamano ambo, terno, quaterna, cinquina e tombola. Fondo azzurro, cartelle bianche con caselle rosse, tabellone per il tablet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1257a0;--dk:#0a3a70;--mid:#2a72bf;--ink:#fff;--y:#ffcb2e;--r:#ff6a55;--k:#10203a;--red:#d8372f}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}html{min-height:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,.cart,.pick,.tab90{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#app{max-width:760px;margin:auto;padding:10px 12px 32px}
+h1,h2,.big{font:400 36px/1.05 'Lilita One',Rubik,sans-serif;margin:0;overflow-wrap:anywhere}h2{font-size:22px;margin:22px 0 8px}p{margin:6px 0}
+button,input{font:600 16px Rubik,system-ui,sans-serif;min-height:46px;border-radius:12px;border:0}
+button{background:var(--mid);color:#fff;padding:8px 14px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button.go,.opt[aria-pressed=true]{background:var(--y);color:var(--k)}button.hot{background:var(--r);color:var(--k)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{background:#fff;color:var(--k);padding:8px 12px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top .row{flex-wrap:nowrap}.top small{display:block;font-size:14px}
+.mode{display:block;width:100%;text-align:left;margin-bottom:8px}.mode span{display:block;font-weight:400;font-size:15px}.wide{display:block;width:100%;margin-top:14px;min-height:54px}.go.wide{font-size:20px}
+.sn{width:46px;padding:0;display:grid;place-items:center;flex:none!important}
+.pr{display:flex;align-items:center;gap:12px;margin:10px 0}.pr>svg{flex:none;width:74px;height:125px}.pr>div{position:relative;flex:1;background:#fff;color:var(--k);border-radius:16px;padding:10px 14px;font-weight:600;line-height:1.3;min-height:64px;display:grid;align-content:center}
+.pr>div::before{content:'';position:absolute;left:-9px;bottom:22px;border:solid transparent;border-width:8px 10px 8px 0;border-right-color:#fff}.pr i{display:block;font-style:normal;font-weight:400;font-size:15px;margin-top:3px}.pr.xl svg{width:124px;height:210px}.pr.xl>div{font-size:18px}
+.rk{list-style:none;padding:0;margin:8px 0}.rk li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--dk);border-radius:12px;padding:10px 14px;margin-bottom:7px;font-size:18px}.rk.pt li:first-child{background:var(--y);color:var(--k);font-weight:800}.rk button{min-height:44px;margin:-6px -8px -6px 0}.rk em{font-style:normal;font-size:15px}
+.rg{display:grid;grid-template-columns:minmax(74px,1fr) auto auto;gap:8px 10px;align-items:center}.rg b{font-size:16px}.rg .h{font-size:14px;text-align:center}
+.st input{background:none;color:#fff;text-align:center;padding:0;min-height:44px;font-weight:800;font-size:17px;border-radius:0}.st.pu{grid-template-columns:38px 48px 38px!important}.st{display:grid;grid-template-columns:38px 36px 38px;align-items:center;text-align:center;background:var(--dk);border-radius:12px}.st button{padding:0;font-size:22px;min-height:44px}.st span{font-weight:800;font-size:18px}
+.qr{background:#fff;border-radius:16px;padding:10px;width:min(300px,76vw);margin:14px auto}.qr svg{display:block;width:100%;height:auto}.lk{overflow-wrap:anywhere;text-align:center;user-select:all;-webkit-user-select:all}.svc{font-size:13px;text-align:center}
+.cart{background:#fff;border-radius:12px;padding:6px;margin:8px 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.cart>*{height:min(50px,12.4vw);border-radius:5px;display:grid;place-items:center;padding:0;min-height:0;position:relative}
+.cart i{background:var(--red)}.cart i.w{background:var(--y)}.cart i.b{background:#8c96a8}
+.cart button,.cart b{background:#eef3fa;color:var(--k);font:800 min(22px,5.6vw)/1 Rubik,sans-serif}.cart b.v{background:#dde5f0}
+.cart svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}.cart button span{position:relative}
+.cart button.sg{background:#ffe08a;font-size:min(18px,4.7vw)}.cart button.sg svg{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+.play .pr{margin:6px 0}.play .pr>svg{width:60px;height:102px}.play .ult{margin:6px 0}.play .ult>div:last-child{flex:1;display:grid;gap:8px}.play .ball,.play .dr{width:88px;height:88px}.play .pre b{width:32px;height:32px;font-size:15px}.play #b-pausa{min-height:50px;font-size:18px}.play #b-gira{min-height:50px}.play .go.wide{margin:0}
+.nota{font-size:15px;margin:-2px 2px 8px}
+.pick{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:8px 0}.pick button{padding:0;min-height:44px;border-radius:7px;font-size:16px;background:var(--dk)}.pick button[aria-pressed=true]{background:var(--y);color:var(--k);font-weight:800}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:4px;height:62px;background:var(--dk)}.seg svg{width:44px;height:44px}.seg [aria-pressed=true]{background:#fff}
+.ult{display:flex;align-items:center;gap:12px;margin:8px 0}.ball{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#ffe07a 34%,var(--y) 62%,#d99a00);color:var(--k);display:grid;place-items:center;font:400 50px/1 'Lilita One',Rubik,sans-serif}
+.ball.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.3) rotate(-60deg)}}
+.pre{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pre b{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--k);display:grid;place-items:center;font-size:16px}
+.dr{flex:none;width:92px;height:92px}.dr .in{transform-origin:50px 50px}.gira .in{animation:gi .7s linear infinite}@keyframes gi{to{transform:rotate(360deg)}}
+#b-gira{width:100%;min-height:58px;font:400 24px/1 'Lilita One',Rubik,sans-serif}
+.bz{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--dk);padding:9px 8px max(10px,env(safe-area-inset-bottom,0px))}.bz>div{max-width:740px;margin:auto;display:flex;gap:5px}
+.bz button{flex:1;padding:4px 1px;min-height:62px;background:var(--r);color:var(--k);font-size:clamp(13px,3.5vw,18px);font-weight:800;line-height:1.15;box-shadow:0 4px 0 #a8301f}.bz button:active{transform:translateY(3px);box-shadow:0 1px 0 #a8301f}.bz small{display:block;font-weight:600;font-size:13px}.bz button.t{background:var(--y);box-shadow:0 4px 0 #b98600}
+.play{padding-bottom:110px!important}
+.tab90{display:grid;gap:min(10px,1.2vh);grid-template-columns:1fr 1fr;height:100%}.tab90 div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;background:var(--dk);border-radius:12px;padding:5px}
+.tab90 span{border-radius:8px;background:#1b4f8c;color:#a9c8ec;display:grid;place-items:center;font:800 clamp(15px,3.1vmin,38px)/1 Rubik,sans-serif;min-height:32px}.tab90 .on{background:var(--y);color:var(--k)}.tab90 .ul{background:var(--r);color:var(--k);box-shadow:0 0 0 3px #fff}
+#ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;text-align:center;padding:24px 20px 120px;background:var(--red);color:#fff;overflow:auto}#ov.v{display:grid}#ov.ok{background:var(--y);color:var(--k)}#ov.no{background:#3a2150}#ov.tb{background:var(--bg)}
+#ov .big{font-size:clamp(46px,11vmin,110px)}#ov p{font-size:clamp(18px,3.4vmin,32px);max-width:24em;margin:12px auto}#ov svg.g{width:auto;height:min(34vh,330px);aspect-ratio:262/444}#ov .cart{width:min(560px,88vw);margin:14px auto;grid-template-columns:repeat(5,1fr)}#ov .cart b.on{background:var(--red);color:#fff}
+#ov .tb{width:min(720px,100%);text-align:center}#ov .tb .tab90{height:auto;margin:12px 0}
+.tv #app{max-width:none;padding:14px 18px;height:100vh;height:100dvh}.tvg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:18px;height:100%}
+.tvl{display:grid;grid-template-rows:minmax(0,1fr)}.tvr{display:flex;flex-direction:column;gap:10px;overflow:hidden}.tvr>*{flex:none}.tvr #b-pausa{min-height:54px}.tvr .rk{flex:1 1 0;overflow:auto;margin:0}.tvr .ball,.tvr .dr{width:min(19vw,23vh);height:min(19vw,23vh);font-size:min(11vw,13vh);margin:0 auto}
+.tvr .pr{margin:0}.tvr .pr>svg{width:min(9vw,96px);height:auto;aspect-ratio:262/444}.tvr .pr>div{font-size:clamp(17px,2.5vh,26px)}.tvr .pr i{font-size:clamp(15px,2vh,20px)}.tvr .pre{justify-content:center}
+.rim{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center;font-size:clamp(13px,1.15vw,16px);font-weight:600}.rim div{background:var(--dk);border-radius:10px;padding:6px 1px}.rim b{display:block;font:400 26px/1 'Lilita One',Rubik,sans-serif;color:var(--y)}.rim .z{opacity:.5}
+@media(max-aspect-ratio:1/1){.tv #app{height:auto}.tvg{grid-template-columns:minmax(0,1fr);height:auto}.tvl{order:2}.tvr .ball,.tvr .dr{width:min(34vw,20vh);height:min(34vw,20vh);font-size:min(19vw,11vh)}.tvr .rk{flex:none}.tab90 span{min-height:min(6.6vw,64px)}}
+.pz{list-style:none;padding:0;display:grid;gap:8px}.pz li{background:var(--dk);border-radius:14px;padding:10px 14px}.pz b{display:block;font:400 22px/1.1 'Lilita One',Rubik,sans-serif;color:var(--y)}.pz span{display:block;font-size:15px}
+#lk{position:fixed;inset:0;z-index:40;display:none;place-items:center;text-align:center;padding:16px;overflow:hidden;color:#fff;background:var(--dk)}#lk.v{display:grid}#lk>div:last-child{position:relative;width:100%;animation:ent .3s both}
+#lk .big{font-size:clamp(50px,13vmin,130px)}#lk p{font-size:clamp(19px,3.6vmin,36px);max-width:22em;margin:10px auto;font-weight:600}#lk svg.g{width:auto;height:min(30vh,320px);aspect-ratio:262/444}
+#lk.win{background:var(--y);color:var(--k)}#lk.fin{background:var(--red)}#lk.err{background:#3a2150}#lk.err svg.g{animation:no .5s 2}
+#lk .cart{width:min(600px,92vw);margin:14px auto;grid-template-columns:repeat(5,minmax(0,1fr))}#lk .cart b.on{background:var(--red);color:#fff}
+.tl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto;max-width:min(560px,90vw)}.tl b{width:clamp(44px,8vmin,76px);height:clamp(44px,8vmin,76px);border-radius:50%;display:grid;place-items:center;font:400 clamp(24px,5vmin,44px)/1 'Lilita One',Rubik,sans-serif;background:var(--y);color:var(--k);animation:acc .45s both}
+.sl{display:grid}.sl p{grid-area:1/1;min-height:2.9em}#lk.sus .big{animation:bat 1s ease-in-out infinite}
+#lk.sus.tom{background:radial-gradient(circle at 50% 38%,#7a1020 0,#3b0713 38%,#12030a 75%)}#lk.sus.tom .big{color:var(--y)}#lk.sus.tom .tl b{width:clamp(38px,7vmin,66px);height:clamp(38px,7vmin,66px);font-size:clamp(20px,4vmin,38px)}
+.raggi{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax;background:repeating-conic-gradient(#ffcb2e 0 12deg,#ff9a1f 12deg 24deg);animation:gi 16s linear infinite}
+.cf{position:absolute;top:-24px;width:11px;height:18px;border-radius:2px;animation:cade 3s linear infinite}#lk .sal{font-size:clamp(56px,16vmin,190px);color:#b3131b;-webkit-text-stroke:.09em #fff;paint-order:stroke fill;white-space:nowrap}.sal span{display:inline-block;animation:sal .7s ease-in-out infinite alternate}#lk .nome{font:400 clamp(32px,7vmin,76px)/1.05 'Lilita One',Rubik,sans-serif}#lk.win.tom svg.g{height:min(26vh,280px);animation:sal .5s ease-in-out infinite alternate}#lk.win.tom .cart>*{height:min(40px,5.5vh)}
+@keyframes ent{from{opacity:0;transform:translateY(12px)}}@keyframes fra{0%,100%{opacity:0}12%,88%{opacity:1}}@keyframes acc{from{opacity:.15;transform:scale(.4)}}@keyframes bat{50%{transform:scale(1.06)}}@keyframes no{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}@keyframes sal{to{transform:translateY(-12%)}}@keyframes cade{to{transform:translate(30px,106vh) rotate(720deg)}}
+.r2{grid-template-columns:1fr auto!important;margin-top:10px}.r2 .st{justify-content:space-between;min-width:124px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf,.sl p:not(:last-child){display:none}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gabri" viewBox="18 -2 262 444"><g transform="translate(24 74) scale(.84)"><path d="M8 440C10 372 52 346 112 332L150 350L188 332C248 346 290 372 292 440Z" fill="#8c1631"/>
+<path d="M118 328L150 440L182 328L166 306H134Z" fill="#fff"/><path d="M122 290V328C130 346 170 346 178 328V290Z" fill="#dd9d77"/>
+<path d="M112 328L96 350L112 366L104 376L146 440H150L122 336Z" fill="#17131a"/><path d="M188 328L204 350L188 366L196 376L154 440H150L178 336Z" fill="#17131a"/>
+<path d="M150 356L120 342C115 350 115 366 120 374ZM150 356L180 342C185 350 185 366 180 374Z" fill="#0f0c10"/><rect x="143" y="349" width="14" height="16" rx="4" fill="#0f0c10" stroke="#fff" stroke-opacity=".25"/>
+<circle cx="150" cy="392" r="3.5" fill="#222"/><circle cx="150" cy="416" r="3.5" fill="#222"/><path d="M58 392l22-6 4 12-24 5z" fill="#ffd23f"/></g><g transform="translate(-9 -4) scale(1.06)"><g fill="#1b1413"><path d="M66 174C52 170 48 154 55 144C42 138 42 120 53 112C42 100 50 83 63 81C50 76 44 62 49 48C55 60 68 62 80 58C82 42 100 33 115 41C120 24 144 18 158 32C168 15 196 15 204 35C221 28 239 41 235 59C251 63 257 81 247 94C259 104 258 122 247 130C255 144 249 162 235 172L224 150L76 150Z"/><path d="M172 34C180 6 224 4 224 44M150 30C152 14 168 6 184 12M226 48C240 40 250 50 248 62M56 128C44 128 40 140 48 150" fill="none" stroke-width="6" stroke-linecap="round" stroke="#1b1413"/></g><ellipse cx="74" cy="188" rx="12" ry="24" fill="#dd9d77"/><ellipse cx="226" cy="188" rx="12" ry="24" fill="#dd9d77"/>
+<path d="M76 130C73 200 80 242 96 270C112 299 132 309 150 309C168 309 188 299 204 270C220 242 227 200 224 130C220 78 80 78 76 130Z" fill="#f3c19c"/>
+<path d="M150 90C220 84 224 110 224 130C227 200 220 242 204 270C188 299 168 309 150 309C186 290 204 240 204 170C204 130 190 100 150 90Z" fill="#dd9d77" opacity=".45"/>
+<path d="M80 215C90 226 100 226 104 232L196 232C200 226 210 226 220 215C216 240 212 258 204 270C188 299 168 309 150 309C132 309 112 299 96 270C88 258 84 240 80 215Z" fill="#1b1413" opacity=".13"/>
+<path d="M75 150C74 205 81 243 96 270C112 299 132 309 150 309C168 309 188 299 204 270C219 243 226 205 225 150L220 178C218 226 209 254 194 272C181 286 166 292 150 292C134 292 119 286 106 272C91 254 82 226 80 178Z" fill="#1b1413" opacity=".93"/>
+<circle cx="70" cy="223" r="9" fill="none" stroke="#e9edf0" stroke-width="4"/><circle cx="230" cy="223" r="9" fill="none" stroke="#e9edf0" stroke-width="4"/>
+<path d="M120 240C136 246 164 246 180 240C179 262 166 273 150 273C134 273 121 262 120 240Z" fill="#6d1a22"/><path d="M124 243C138 248 162 248 176 243C175 251 172 254 150 255C128 254 125 251 124 243Z" fill="#fff"/><path d="M136 267Q150 258 164 267Q157 273 150 273Q142 273 136 267Z" fill="#e57b78"/><ellipse cx="150" cy="282" rx="9" ry="5" fill="#1b1413" opacity=".8"/>
+<path d="M150 219C137 210 111 217 100 247C107 254 115 248 121 243C132 238 142 238 150 241C158 238 168 238 179 243C185 248 193 254 200 247C189 217 163 210 150 219Z" fill="#1b1413"/><path d="M150 221V238" stroke="#4a3732" stroke-width="2"/>
+<path d="M141 165C139 184 126 196 129 207C132 216 143 212 150 215C157 212 168 216 171 207C174 196 161 184 159 165Z" fill="#dd9d77"/><path d="M136 208q5-5 9 1M164 208q-5-5-9 1" fill="none" stroke="#7c4a34" stroke-width="3" stroke-linecap="round"/><ellipse cx="147" cy="196" rx="5" ry="7" fill="#fff" opacity=".28"/>
+<ellipse cx="112" cy="160" rx="14" ry="10" fill="#fff"/><circle cx="114" cy="160" r="7.5" fill="#3b2217"/><circle cx="116.5" cy="157" r="2.4" fill="#fff"/><path d="M97 157Q112 145 127 157" fill="none" stroke="#1b1413" stroke-width="4" stroke-linecap="round"/><path d="M176 161Q188 150 201 161" fill="none" stroke="#1b1413" stroke-width="5" stroke-linecap="round"/><g fill="#1b1413"><path d="M84 127C96 111 122 111 138 123C122 121 102 121 87 132Z"/><g transform="matrix(-1 0 0 1 300 0)"><path d="M84 127C96 111 122 111 138 123C122 121 102 121 87 132Z"/></g></g>
+<g fill="#cfe9f5" fill-opacity=".2" stroke="#0b0b0d" stroke-width="7"><path d="M76 146C76 138 92 136 112 136C132 136 140 141 141 151C142 174 130 195 108 195C86 195 76 172 76 146Z"/><path d="M76 146C76 138 92 136 112 136C132 136 140 141 141 151C142 174 130 195 108 195C86 195 76 172 76 146Z" transform="matrix(-1 0 0 1 300 0)"/></g>
+<path d="M64 137C98 129 202 129 236 137L233 151L222 146C190 139 172 139 160 148Q150 141 140 148C128 139 110 139 78 146L67 151Z" fill="#0b0b0d"/><rect x="67" y="140" width="8" height="5" rx="2" fill="#dfe5e8"/><rect x="225" y="140" width="8" height="5" rx="2" fill="#dfe5e8"/>
+<path d="M88 172L102 150M96 178L106 162M166 172L180 150" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<g fill="#1b1413"><path d="M73 158C66 132 74 108 92 106C98 94 112 98 116 104C124 90 138 92 142 100C152 88 166 90 172 100C182 92 196 98 198 108C214 104 230 130 227 158L240 100L200 60L100 60L60 100Z"/><path d="M92 100C92 116 104 122 112 116C104 114 104 106 108 98ZM186 94C188 110 200 118 210 112C202 110 200 102 202 94ZM138 92C138 104 146 110 154 106C148 104 148 98 150 90Z"/></g><g fill="none" stroke="#4a3732" stroke-width="4" stroke-linecap="round"><path d="M84 92C80 74 96 60 112 64"/><path d="M100 96C98 80 112 72 124 78"/><path d="M126 58C134 44 150 44 158 56"/><path d="M136 84C138 70 156 66 164 76"/><path d="M172 54C184 40 204 44 206 60"/><path d="M178 84C182 70 200 70 206 82"/><path d="M218 72C232 76 238 92 230 104"/><path d="M66 104C60 116 64 128 72 132"/><path d="M232 122C240 134 236 148 230 152"/></g></g><g transform="translate(20 74) scale(.84)"><g transform="translate(226 300) rotate(-24)"><path d="M-9 34H9L6 118H-6Z" fill="#23262d"/><rect x="-12" y="26" width="24" height="11" rx="3" fill="#ffd23f"/><circle r="26" cy="2" fill="#aeb8bf"/><path d="M-23-8H23M-26 2H26M-23 12H23M-10-22V26M0-24V28M10-22V26" stroke="#707b83" stroke-width="2"/><ellipse cx="-8" cy="-8" rx="7" ry="9" fill="#fff" opacity=".45"/></g>
+<path d="M232 440L226 396L280 386L292 440Z" fill="#8c1631"/><path d="M226 398L223 384L278 374L281 388Z" fill="#fff"/>
+<path d="M224 356C222 346 232 340 246 342C262 338 280 344 280 358C282 372 274 382 252 384C234 386 226 376 224 356Z" fill="#f3c19c"/><path d="M228 352H252M227 363H253M230 374H252" stroke="#dd9d77" stroke-width="4" stroke-linecap="round"/></g></symbol></svg><main id="app"><h1>GabriTombola</h1><p>Se resti fermo su questa scritta, stai guardando solo l’anteprima del file: il gioco parte aprendolo dal link di GitHub in Safari o Chrome.</p></main><div id="ov" role="status"></div><div id="lk" role="status" aria-live="assertive"></div>
+<script>{
+const SM=[
+["L’Italia", "Tutti in piedi, mano sul cuore. Seduti, che si gioca!"],
+["’A piccerella", "La bambina. E chi non la coccola?"],
+["’A gatta", "Passa, guarda la cartella e se ne va."],
+["’O puorco", "Il maiale. Porta rispetto: a Capodanno è il cotechino!"],
+["’A mano", "Datemi un cinque! Appunto."],
+["Chella ca guarda ’nterra", "Quella che guarda per terra. E andiamo avanti!"],
+["’O vasetto", "Il vaso. Chi rompe paga."],
+["’A Maronna", "La Madonna. Occhi al cielo e dita incrociate!"],
+["’A figliata", "La nidiata. Aggiungete posti a tavola!"],
+["’E fasule", "I fagioli. Quelli con cui segnavamo le cartelle da piccoli."],
+["’E suricille", "I topolini. Alzate i piedi!"],
+["’E surdate", "I soldati. Avanti, marsc!"],
+["Sant’Antonio", "Se avete perso un numero, chiedete a lui."],
+["’O mbriaco", "L’ubriaco. Non faccio nomi, ma vi vedo."],
+["’O guaglione", "Il ragazzo. Come me, praticamente."],
+["’O culo", "Il sedere. Che poi a tombola è tutto lì!"],
+["’A disgrazia", "La sfortuna. Toccate ferro, svelti!"],
+["’O sanghe", "Il sangue. Quello che sta sudando qualcuno qui."],
+["’A resata", "La risata. Ridete, che la tombola è lontana."],
+["’A festa", "La festa! E stasera la facciamo noi."],
+["’A femmena annura", "La donna nuda. Coprite gli occhi ai nonni!"],
+["’O pazzo", "Il matto. Ce n’è uno in ogni famiglia. Contatevi."],
+["’O scemo", "Lo scemo. Chi si gira ha perso."],
+["’E gguardie", "Le guardie. Qui nessuno ha visto niente!"],
+["Natale", "È appena passato e già ci manca. I regali, soprattutto."],
+["Nanninella", "La piccola Anna. Se c’è un’Anna, applauso!"],
+["’O cantero", "Il vaso da notte. Un oggetto di gran classe."],
+["’E zizze", "Il seno. Un attimo di contegno, signori!"],
+["’O pate d’’e criature", "Il padre dei bambini. Capito? Bene, avanti."],
+["’E ppalle d’’o tenente", "Le palle del tenente. Di cannone, si capisce."],
+["’O padrone ’e casa", "Il padrone di casa. È giorno d’affitto?"],
+["’O capitone", "Il capitone! Chi lo prende? Scappa sotto il frigo!"],
+["L’anne ’e Cristo", "Gli anni di Cristo. E dica trentatré, dottore."],
+["’A capa", "La testa. Chi ce l’ha la usi."],
+["L’aucelluzzo", "L’uccellino. Cip cip, segnate!"],
+["’E castagnelle", "Le nacchere. Olé!"],
+["’O monaco", "Il frate. Silenzio e meditazione."],
+["’E mmazzate", "Le botte. Volano se qualcuno chiama a vuoto!"],
+["’A funa ’nganna", "La corda al collo. Allentate la cravatta."],
+["’A paposcia", "L’ernia. Dopo questi cenoni, normale."],
+["’O curtiello", "Il coltello. Solo per il panettone, grazie."],
+["’O ccafè", "Il caffè! Chi lo mette su? Io lo prendo amaro."],
+["Onna Pereta fore ’o barcone", "La signora al balcone. Sa tutto di tutti."],
+["’E ccancelle", "Le prigioni. Direttamente, senza passare dal via."],
+["’O vino bbuono", "Il vino buono. Un goccio al presentatore!"],
+["’E denare", "I soldi! Si vedono poco, ma il numero c’è."],
+["’O muorto", "Il morto. Sta zitto, per ora."],
+["’O muorto che parla", "Il morto che parla! E qualcuno qui non lo ferma più."],
+["’O piezzo ’e carne", "Il pezzo di carne. Cottura media, grazie."],
+["’O ppane", "Il pane. Per la scarpetta serve sempre."],
+["’O ciardino", "Il giardino. Chi taglia l’erba quest’anno?"],
+["’A mamma", "La mamma! Chiamatela, che sta in pensiero."],
+["’O viecchio", "Il vecchio. Vi prego, non indicatevi."],
+["’O cappiello", "Il cappello. Io no, mi rovina i ricci."],
+["’A museca", "La musica. Maestro, prego!"],
+["’A caruta", "La caduta. Attenti allo scalino!"],
+["’O scartellato", "Il gobbo. Porta fortuna, segnate piano piano."],
+["’O paccotto", "Il pacco. Da riciclare entro la Befana."],
+["’E pile", "I peli. Sorvoliamo con eleganza."],
+["’O lamento", "Il lamento. “Non esce mai il mio!” Eccolo."],
+["’O cacciatore", "Il cacciatore. E stasera la preda è l’ambo."],
+["’O muorto acciso", "Il morto ammazzato. Chi è stato? Nessuno esca!"],
+["’A sposa", "La sposa! Evviva gli sposi, passate i confetti."],
+["’A sciammeria", "La marsina. Eleganza d’altri tempi, come la mia giacca."],
+["’O chianto", "Il pianto. I fazzoletti sono sul tavolo."],
+["’E ddoie zetelle", "Le due zitelle. Libere, felici e pure ricche."],
+["’O totano int’’a chitarra", "Il totano nella chitarra. Non chiedete, è poesia."],
+["’A zuppa cotta", "La zuppa cotta. Soffiate, che scotta!"],
+["Sott’e ’ncoppa", "Sottosopra. Vale anche se giri il telefono!"],
+["’O palazzo", "Il palazzo. Quarto piano senza ascensore."],
+["L’ommo ’e merda", "L’uomo di… poco valore. Avete pensato tutti allo stesso."],
+["’A meraviglia", "La meraviglia! Gabrillante, direi."],
+["’O spitale", "L’ospedale. Dopo il terzo bis di lasagne."],
+["’A rotta", "La grotta. Fresca d’estate, umida d’inverno."],
+["Pulecenella", "Pulcinella! Il suo segreto lo sanno già tutti."],
+["’A funtana", "La fontana. Una monetina e un desiderio."],
+["’E riavulille", "I diavoletti. Le gambe delle donne, dice la smorfia!"],
+["’A bella figliola", "La bella ragazza. Applausi alla più bella in sala!"],
+["’O mariuolo", "Il ladro. Tenete strette le lenticchie!"],
+["’A vocca", "La bocca. Chiusa, che non sento i numeri!"],
+["’E sciure", "I fiori. Domani li regalate, promesso?"],
+["’A tavula ’mbandita", "La tavola imbandita. Il mio numero preferito."],
+["’O maletiempo", "Il maltempo. Restiamo qui a giocare!"],
+["’A chiesa", "La chiesa. Ditele una preghierina per la tombola."],
+["L’aneme ’o priatorio", "Le anime del purgatorio. Aspettano anche loro un ambo."],
+["’A puteca", "La bottega. Chiude alle otto, affrettatevi."],
+["’E perucchie", "I pidocchi. Nessuno si gratti, per favore!"],
+["’E casecavalle", "I caciocavalli. Appesi come certe cartelle."],
+["’A vecchia", "La vecchia. Ne sa più di tutti voi insieme."],
+["’A paura", "La paura! Novanta, il più grande di tutti!"]];
+/* ---------- la cartella: 15 numeri in ordine, sempre nelle stesse caselle [riga, colonna].
+   Presi a tre a tre, i numeri finiscono sempre su tre righe diverse: 1, 2 e 3 non danno un terno facile. ---------- */
+const SLOT=[[0,0],[2,0],[1,1],[0,2],[2,2],[1,3],[0,4],[1,4],[2,4],[1,5],[0,6],[2,6],[1,7],[0,8],[2,8]];
+const KN={2:'Ambo',3:'Terno',4:'Quaterna',5:'Cinquina',6:'Tombola'},KP={2:'Ambi finiti',3:'Terni finiti',4:'Quaterne finite',5:'Cinquine finite'},KS=[2,3,4,5,6];
+const riga=(c,r)=>c.filter((_,i)=>SLOT[i][0]===r);
+const RT={ral:['Prima veloci, poi lenti','All’inizio si corre, poi ogni numero pesa e c’è tempo per controllare.'],acc:['Prima lenti, poi veloci','Si parte con calma e si accelera verso il finale.'],cost:['Sempre uguale','Stesso tempo dall’inizio alla fine.']};
+const RG={libera:['Libera','La stessa riga può fare ambo, poi terno, quaterna e cinquina.'],last:['Non sulla riga appena usata','Terno, quaterna e cinquina vanno fatti su una riga diversa da quella della tua ultima combinazione.'],una:['Ogni riga vale una volta','Dopo una combinazione, quella riga serve solo per la tombola. Con una cartella a testa puoi farne al massimo tre.']};
+const VER=2,$=i=>document.getElementById(i),app=$('app'),ov=$('ov'),lk=$('lk');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const caso=a=>a[Math.random()*a.length|0];
+const mischia=a=>{for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const casuale=(gia=[])=>{const tutti=Array.from({length:90},(_,i)=>i+1).filter(n=>!gia.includes(n));return[...gia,...mischia(tutti)].slice(0,15).sort((a,b)=>a-b)};
+const NET=self===top&&/^http/.test(location.protocol)&&!window.claude,CODE=NET&&/^#[A-Z]{5}$/.test(location.hash)?location.hash.slice(1):'';
+const num=n=>String(n).replace('.',','),PUNTI=n=>num(n)+(Math.abs(n)===1?' punto':' punti');
+const mezzi=(v,max)=>{const x=Math.round(parseFloat(String(v).replace(',','.'))*2)/2;return x>0?Math.min(max,x):null};
+let S,L={},joined=false,tv=false,me=-1,nmsg='',vedi=false,esco=false,netKO='';
+const PT=[50,30,20,15,10,...Array(11).fill(5)];
+const fresh=c=>({ver:VER,scr:'setup',pl:[],evs:[],en:0,cfg:c||{nome:rd('gt-nome',''),io:1,nc:1,n:{2:3,3:2,4:2,5:1},p:{2:5,3:10,4:15,5:25},tm:0,nt:2,pt:[...PT],giro:'mano',ritmo:'ral',sc:12,s1:9,s2:15,sd:30,riga:'last',mal:1,mp:5}});
+/* le tombole: una sola, oppure tante, ognuna con i suoi punti; al massimo una per giocatore */
+const maxT=()=>S.pl.length>1?S.pl.length:16,nTom=()=>S.cfg.tm?Math.min(S.cfg.nt,maxT()):1;
+/* i punti si leggono e si scrivono con una sigla: p2 ambo, t0 prima tombola, mp malus */
+const leggi=k=>k==='mp'?S.cfg.mp:k[0]==='t'?S.cfg.pt[k.slice(1)]:S.cfg.p[k.slice(1)],scrivi=(k,v)=>{k==='mp'?S.cfg.mp=v:k[0]==='t'?S.cfg.pt[k.slice(1)]=v:S.cfg.p[k.slice(1)]=v};
+
+/* ---------- frasi di Gabri ---------- */
+const Q={ciao:['Buonasera! Io sono Gabriele e questa è GabriTombola.'],gira:['Rulli di tamburi…','Gira, gira, gira!','Mano nel sacchetto, occhi chiusi…','Chi aspetta un numero preghi adesso.','Mescolo bene, non si sa mai.','Silenzio in sala!'],
+ win:['Gabrillante!','Mano calda, anzi bollente!','Applausi, prego!','E gli altri rosicano.','Che eleganza!'],tom:['Gabrillante! Assolutamente Gabrillante!'],
+ err:['Bella voce, però.','Occhiali nuovi per la Befana?','Applausi per il coraggio.','Il panettone annebbia la vista.'],via:['Fagioli in mano, si comincia!']};
+const SQ={2:[['Un ambo? Vediamo, vediamo…'],['Fammi inforcare gli occhiali…'],['Calma tutti, controllo io.']],
+ 3:[['Terno, dice. Sarà vero?'],['Fermi con le mani, si controlla!'],['Terno… o è solo un bel sogno?']],
+ 4:[['Quaterna! Roba seria.','Uno… due… tre… e il quarto?'],['Oh oh, qui si vola alto.','Silenzio, sto contando…']],
+ 5:[['Cinquina! Ho sentito bene?','Una riga intera… ne manca una da controllare…'],['Abbassate le luci, per favore.','Se è vera, vi giuro che mi commuovo…']],
+ 6:[['Fermi tutti! Qualcuno ha detto la parola magica.','Quindici numeri. Li controllo uno per uno…','Non respirate. Ultimo numero…'],['Signore e signori, il momento è solenne.','Se è vera, qui viene giù il palazzo…','Tre… due… uno…']]};
+const SCUSE={no:'non ha abbastanza numeri sulla stessa riga',riga:'quella riga è bloccata',gia:'quella riga ha già dato',mai:n=>'il '+n+' non è mai uscito'};
+
+/* ---------- audio e voce, telefono per telefono ---------- */
+let ac=null,nodi=[],AU=null;
+const auOn=()=>AU??(AU=rd('gt-audio',null))??(tv||!CODE&&!S?.tv);
+function audio(){if(!auOn())return;try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new C()}}if(ac&&ac.state!=='running')ac.resume().catch(()=>{})}catch{}
+ try{if(!audio.v&&self.speechSynthesis){audio.v=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch{}}
+for(const e of['pointerdown','touchend','click'])addEventListener(e,audio,true);
+function parla(t,subito){if(!auOn())return;try{const s=speechSynthesis;if(subito)s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/(^|\s)[’']+/g,'$1').replace(/[’']+(?=\s|\.|$)/g,''));u.lang='it-IT';u.rate=.97;const v=s.getVoices().filter(v=>/^it/i.test(v.lang));const x=v.find(v=>/luca|diego|cosimo|giuseppe|male/i.test(v.name))||v[0];if(x)u.voice=x;s.speak(u)}catch{}}
+function tono(f,t,d,tipo='triangle',v=.25,f2=f){const a=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,a);if(f2!==f)o.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.008);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d+.02);nodi.push(o)}
+function rumore(t,d,v,fr){const a=ac.currentTime+t,n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;l.type='lowpass';l.frequency.value=fr;g.gain.value=v;s.connect(l).connect(g).connect(ac.destination);s.start(a);nodi.push(s)}
+function giro(){let y0=0,t0=-1;for(let u=0;u<=1;u+=.002){const q=1-u,x=3*q*q*u*.15+3*q*u*u*.2+u**3,y=3*q*q*u*.75+3*q*u*u+u**3,k=Math.floor(y*85);if(k>y0&&x*3.2-t0>.035){tono(1500,x*3.2,.03,'square',.09,900);t0=x*3.2}y0=Math.max(y0,k)}}
+
+const SUONI={spin:()=>{for(let i=0;i<54;i++)rumore(i*.047,.075,(i%2?.55:.8)*(.45+i/54*.75),1500+i*45);for(let i=0;i<20;i++)tono(1500+Math.random()*1300,.1+i*.12+Math.random()*.05,.035,'square',.1,1100);for(let i=0;i<9;i++)tono(150,i*.28,.16,'sine',.35,70);rumore(2.58,.6,.9,7000)},num:()=>{tono(660,0,.18,'triangle',.28);tono(990,.12,.4,'triangle',.26)},
+ sus:n=>{const q=n*9|0;for(let i=0;i<q;i++)rumore(i/9,.1,.3+i/q*.8,900+i/q*2200);tono(98,0,n,'sawtooth',.05,196)},
+ win:()=>[523,523,698,880,1047].forEach((f,i)=>tono(f,[0,.12,.24,.42,.6][i],i>3?.9:.22,'triangle',.28)),tom:()=>{for(const g of[0,2.6])[392,523,659,784,659,784,1047].forEach((f,i)=>{tono(f,g+i*.16,i>5?1.4:.3,'triangle',.3);if(i>5)[523,659,784].forEach(h=>tono(h,g+.96,1.4,'sine',.12))})},
+ err:()=>{tono(220,0,.3,'square',.15);tono(165,.32,.6,'square',.15)},fin:()=>[784,659,523].forEach((f,i)=>tono(f,i*.2,.4,'triangle',.25))};
+function suona(k,n,ri){if(!auOn()||!ac)return;if(ac.state!=='running'){if(!ri)ac.resume().then(()=>suona(k,n,1),()=>{});return}nodi.forEach(o=>{try{o.stop()}catch{}});nodi=[];try{SUONI[k]?.(n)}catch{}}
+
+/* ---------- collegamento tra i telefoni: lo stesso di GabriRuota ---------- */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://public.cloud.shiftr.io:443/|public|public','wss://test.mosquitto.org:8081/mqtt'];
+const te=new TextEncoder(),td=new TextDecoder(),rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
+class Mq{
+  constructor(url,topic,onmsg,onstate){const[u,user,pw]=url.split('|');Object.assign(this,{url:u,user,pw,topic,onmsg,onstate,up:false,wait:800,dead:false});this.open()}
+  str(s){const b=te.encode(s);return[b.length>>8,b.length&255,...b]}
+  pack(h,head,body=new Uint8Array){let n=head.length+body.length;const l=[];do{const b=n%128;n=n>>7;l.push(n?b|128:b)}while(n);const o=new Uint8Array(1+l.length+head.length+body.length);o[0]=h;o.set(l,1);o.set(head,1+l.length);o.set(body,1+l.length+head.length);return o}
+  open(){
+    if(this.dead)return;let ws;try{ws=new WebSocket(this.url,'mqtt')}catch{return this.retry()}
+    this.ws=ws;ws.binaryType='arraybuffer';let buf=new Uint8Array;this.rx=Date.now();
+    const late=setTimeout(()=>{if(!this.up)ws.close()},9000);
+    ws.onopen=()=>ws.send(this.pack(0x10,[0,4,77,81,84,84,4,this.user?0xc2:2,0,45,...this.str('r'+rid(18)),...(this.user?[...this.str(this.user),...this.str(this.pw)]:[])]));
+    ws.onmessage=e=>{
+      this.rx=Date.now();const x=new Uint8Array(e.data),j=new Uint8Array(buf.length+x.length);j.set(buf);j.set(x,buf.length);buf=j;
+      for(;;){let p=1,n=0,m=1,b;if(buf.length<2)return;do{if(p>=buf.length)return;b=buf[p++];n+=(b&127)*m;m*=128}while(b&128);
+        if(buf.length<p+n)return;const t=buf[0]>>4,qos=(buf[0]>>1)&3,d=buf.slice(p,p+n);buf=buf.slice(p+n);
+        if(t===2){if(d[1])ws.close();else ws.send(this.pack(0x82,[0,1,...this.str(this.topic),0]))}
+        else if(t===9){if(d[2]===128)return ws.close();this.up=true;this.wait=800;clearTimeout(late);this.onstate()}
+        else if(t===3)this.onmsg(d.slice(2+(d[0]<<8|d[1])+(qos?2:0)))}};
+    ws.onclose=()=>{clearTimeout(late);if(this.ws!==ws)return;clearInterval(this.ping);this.up=false;this.onstate();this.retry()};
+    clearInterval(this.ping);this.ping=setInterval(()=>{if(!this.up)return;if(Date.now()-this.rx>50000)return ws.close();ws.send(new Uint8Array([0xc0,0]))},20000)}
+  retry(){if(this.dead)return;clearTimeout(this.rt);this.rt=setTimeout(()=>this.open(),this.wait);this.wait=Math.min(this.wait*1.7,8000)}
+  wake(){if(!this.dead&&(!this.ws||this.ws.readyState>1)){clearTimeout(this.rt);this.wait=800;this.open()}}
+  rifai(){if(this.dead)return;const w=this.ws;this.ws=null;clearInterval(this.ping);clearTimeout(this.rt);this.up=false;this.wait=800;try{w?.close()}catch{}this.open()}
+  pub(topic,body){if(this.up&&this.ws.readyState===1)this.ws.send(this.pack(0x30,this.str(topic),body))}
+  stop(){this.dead=true;clearTimeout(this.rt);clearInterval(this.ping);const w=this.ws;this.ws=null;w?.close()}
+}
+/* La chiave nasce dal codice della stanza: i servizi non possono leggere i messaggi. */
+class Rete{
+  constructor(room,org,cb,onstate){Object.assign(this,{cb,org,onstate,cl:[],seen:new Set});this.avvia(room)}
+  async avvia(room){
+    const h=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(s)));
+    this.key=await crypto.subtle.importKey('raw',await h('chiave:'+room),'AES-GCM',false,['encrypt','decrypt']);
+    const base='gtombola/'+[...await h('stanza:'+room)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')+'/';
+    if(this.fine)return;this.out=base+(this.org?'h':'p');
+    this.cl=BROKERS.map(u=>new Mq(u,base+(this.org?'p':'h'),b=>this.arrivo(b),()=>{if(!this.fine)this.onstate()}))}
+  async arrivo(b){let m;try{m=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},this.key,b.slice(12))))}catch{return}
+    if(this.fine||!m?.o||this.seen.has(m.m))return;this.seen.add(m.m);if(this.seen.size>600)this.seen=new Set([...this.seen].slice(-200));this.cb(m.o)}
+  get su(){return this.cl.some(c=>c.up)}
+  async manda(o){if(!this.su)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},this.key,te.encode(JSON.stringify({o,m:rid(10)})))),b=new Uint8Array(12+c.length);b.set(iv);b.set(c,12);this.cl.forEach(x=>x.pub(this.out,b))}
+  sveglia(tutto){this.cl.forEach(c=>tutto?c.rifai():c.wake())}
+  chiudi(){this.fine=true;this.cl.forEach(c=>c.stop())}
+}
+
+let net=null,qn=0,last='',since=0;const vivi=new Map(),ult=new Map();
+const cid=rd('gt-id','')||rid(14);wr('gt-id',cid);
+const lib=async u=>{for(const x of u){if(self.qrcode)return;await new Promise(r=>{const e=document.createElement('script');e.src=x;e.onload=e.onerror=r;document.head.append(e)})}};
+const libQ=()=>lib(['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js']);
+const codice=()=>CODE||S.code,link=()=>location.href.split(/[?#]/)[0]+'?v=4#'+codice(),awake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
+function cast(force){if(CODE||!net)return;const j=JSON.stringify(S);if(j===last&&!force)return;last=j;net.manda({s:j,q:qn=Math.max(qn+1,Date.now())})}
+function stato(){const n=net?.su?(CODE&&!S.code?'Cerco la stanza '+CODE+'…':''):CODE?'Mi collego…':'Apro la stanza…';if(n!==nmsg){nmsg=n;draw()}else svcUp();if(net?.su){CODE?ciao(1):cast(true)}}
+const svc=()=>'Servizi: '+(net?.cl.length?net.cl.map(c=>c.url.split('/')[2].split(':')[0].split('.').slice(-2)[0]+(c.up?' sì':' no')).join(', '):'in attesa'),svcUp=()=>{const e=$('svc');if(e)e.textContent=svc()};
+const ciao=hi=>net?.manda(tv?{id:cid,tv:1,hi}:{id:cid,join:rd('gt-nome','')||'Ospite',hi});
+function host(){if(net||!S.net)return;libQ().then(()=>draw());awake();since=Date.now();nmsg='Apro la stanza…';
+ net=new Rete(S.code,true,m=>{const id=String(m.id||'').slice(0,40);if(!id||id==='host')return;
+  if(m.tv){vivi.set('tv',Date.now());if(!S.tv){S.tv=1;draw()}if(m.hi)cast(true);return}
+  const i=S.pl.findIndex(p=>p.id===id);
+  if(m.join!==undefined){vivi.set(id,Date.now());
+   if(i<0){if(S.scr==='game'||S.scr==='end')return net.manda({no:'La partita è già iniziata. Entri alla prossima, intanto puoi guardare il tabellone.',id});if(S.pl.length>=16)return net.manda({no:'La stanza è piena.',id});
+    S.pl.push({id,n:String(m.join).trim().slice(0,16)||'Ospite'});draw();cast(true)}else if(m.hi)cast(true);return}
+  if(i<0||!m.a||!(m.n>(ult.get(id)||0)))return;ult.set(id,m.n);vivi.set(id,Date.now());act(m.a,m.v,i)},stato);draw()}
+function entra(come){tv=come==='tv';joined=true;wr('gt-ruolo',{c:CODE,tv});since=Date.now();nmsg='Mi collego…';awake();libQ().then(()=>draw());draw();let q0=0,ls='';net?.chiudi();
+ net=new Rete(CODE,false,m=>{if(m.no){if(m.id===cid&&!tv&&me<0){joined=false;nmsg=String(m.no);net.chiudi();net=null;draw()}return}
+  if(!m.s||m.q<=q0)return;q0=m.q;const t=Date.now();netKO='';const n=JSON.parse(m.s),i=n.pl.findIndex(p=>p.id===cid);
+  if(!tv&&i<0){me=-1;since=t;return ciao(0)}since=t;if(m.s===ls){if(nmsg){nmsg='';draw()}return}ls=m.s;if(!S.code)le=n.en;S=n;me=tv?-1:i;nmsg='';draw()},stato)}
+setInterval(()=>{if(!net)return;const t=Date.now();
+ if(CODE){ciao(t-since>9000?1:0);if(joined&&t-since>14000){const n=!net.su?'Internet non risponde. Controlla la connessione, continuo a provare…':S.code?'Aspetto il telefono di chi ha creato la partita…':'Non trovo la stanza '+CODE+'. Chi l’ha creata deve tornare sulla schermata del gioco.';if(n!==nmsg){nmsg=n;draw()}}
+  if(L.ok&&S.scr==='cards'&&S.pl[me]&&!S.pl[me].ok)send('carte',L.c)}
+ else{cast(true);if(S.tv&&t-(vivi.get('tv')??(vivi.set('tv',t),t))>20000){S.tv=0;vivi.delete('tv');draw()}
+  if(S.scr==='lobby')for(const p of[...S.pl])if(p.id!=='host'&&!p.bot&&t-(vivi.get(p.id)??(vivi.set(p.id,t),t))>25000){S.pl.splice(S.pl.indexOf(p),1);vivi.delete(p.id);draw()}}},4000);
+let via=0;const sveglia=()=>{if(document.visibilityState!=='visible'){via=Date.now();return}if(!net)return;net.sveglia(via&&Date.now()-via>2500);via=0;awake()};
+document.addEventListener('visibilitychange',sveglia);addEventListener('pageshow',e=>{if(e.persisted){via=1;sveglia()}});addEventListener('online',()=>net?.sveglia(true));
+let tn=0;
+/* una chiamata parte tre volte: chi ospita ne conta una sola */
+function send(a,v){if(!CODE)return act(a,v,me);const m={id:cid,a,v,n:tn=Math.max(tn+1,Date.now())};net?.manda(m);if(a==='chiama'){setTimeout(()=>net?.manda(m),600);setTimeout(()=>net?.manda(m),1700)}}
+const buona=c=>Array.isArray(c)&&c.length===15&&new Set(c).size===15&&c.every(n=>Number.isInteger(n)&&n>0&&n<91);
+function act(a,v,i){const p=S.pl[i];if(!p)return;
+ if(a==='carte'&&S.scr==='cards'&&Array.isArray(v)&&v.length===S.cfg.nc&&v.every(buona)){p.c=v.map(c=>[...c].sort((x,y)=>x-y));p.ok=1;draw()}
+ else if(a==='riapri'&&S.scr==='cards'){p.ok=0;draw()}
+ else if(a==='chiama'&&S.scr==='game'&&v&&KS.includes(v.k)&&Array.isArray(v.m))chiama(v.k,v.m,i)}
+
+/* ---------- partita: la guida solo il telefono che ospita ---------- */
+const ev=(k,d={})=>{S.evs=[...S.evs,[S.en=Math.max(S.en+1,Date.now()),k,d]].slice(-6)};
+const BOT=['Zia Assunta','Cugino Ciro','Nonna Pina','Zio Peppe','Donna Carmela','Compare Totò'];
+function bot(){const n=BOT.find(n=>!S.pl.some(p=>p.n===n));if(n&&S.pl.length<16)S.pl.push({id:'bot'+rid(6),n,bot:1})}
+function apriCarte(){S.scr='cards';S.gid=rid(6);S.evs=[];S.out=[];S.pl.forEach(p=>{p.ok=0;p.c=null;if(p.bot){p.c=Array.from({length:S.cfg.nc},()=>casuale());p.ok=1}});draw()}
+function inizia(){clearTimeout(giraT);S.scr='game';S.out=[];S.spin=0;S.evs=[];S.left={...S.cfg.n,6:nTom()};S.tq=0;S.lock=null;clearTimeout(lockT);attesaC=[];S.pausa=0;S.next=Date.now()+6000;S.pl.forEach(p=>{Object.assign(p,{pt:0,w:p.c.map(()=>[[],[],[]]),tw:[],last:null,vin:0,err:0,cd:0})});S.msg='Cartelle pronte?';S.q=Q.via[0];draw()}
+let giraT=0;
+function gira(){if(S.scr!=='game'||S.spin||S.lock||S.out.length>89)return;S.spin=1;S.msg='La ruota gira…';S.q=caso(Q.gira);ev('spin');draw();clearTimeout(giraT);giraT=setTimeout(estrai,2700)}
+function estrai(){if(S.scr!=='game'||!S.spin)return;if(S.lock){giraT=setTimeout(estrai,900);return}const r=[];for(let n=1;n<91;n++)if(!S.out.includes(n))r.push(n);const n=caso(r);S.out.push(n);S.spin=0;S.next=Date.now()+ogni()*1000-2700;S.msg=n+', '+SM[n-1][0];S.q=SM[n-1][1];ev('num',{n});draw();
+ const g=S.gid;S.pl.forEach(p=>{if(p.bot)setTimeout(()=>{if(S.scr!=='game'||S.gid!==g)return;const o=new Set(S.out),k=[...KS].reverse().find(k=>S.left[k]>0&&typeof cerca(p,k,n=>o.has(n))==='object');if(k)chiama(k,p.c.map(()=>[...S.out]),S.pl.indexOf(p))},5000+Math.random()*6000)})}
+const bloc=(p,c,r,k)=>S.cfg.riga==='una'?p.w[c][r].length>0:S.cfg.riga==='last'&&k>2&&!!p.last&&p.last[0]===c&&p.last[1]===r;
+/* cerca la riga giusta; a parità sceglie la meno avanti, così la migliore resta libera */
+function cerca(p,k,ok){let b=null,no='no';p.c.forEach((card,c)=>{if(k===6){if(!p.tw.includes(c)&&card.every(n=>ok(n,c)))b??={c,r:-1,nums:card};return}
+ for(let r=0;r<3;r++){const a=riga(card,r),h=a.filter(n=>ok(n,c)).length;if(h<k)continue;if(p.w[c][r].some(x=>x>=k)){if(no==='no')no='gia';continue}if(bloc(p,c,r,k)){no='riga';continue}if(!b||h<b.h)b={c,r,nums:a,h}}});return b||no}
+/* chiamata: schermo bloccato per tutti, suspense, verdetto, poi si riparte.
+   Chi ha chiamato nello stesso istante aspetta in fila e viene controllato subito dopo. */
+const SUS={2:2600,3:3400,4:4800,5:6000,6:9500};let lockT=0,attesaC=[];
+const blocca=(d,ms,poi)=>{S.lock={...d,id:rid(6),ms};clearTimeout(lockT);lockT=setTimeout(poi,ms)};
+function chiama(k,mk,i){const p=S.pl[i];if(!(S.left[k]>=0)||k<6&&!S.cfg.n[k])return;
+ if(S.lock){if(S.lock.p!==i&&!attesaC.some(x=>x[2]===i))attesaC.push([k,mk,i]);return}
+ if(S.left[k]<1){ev('tardi',{p:i,k});return draw()}
+ const o=new Set(S.out),m=p.c.map((_,c)=>new Set(Array.isArray(mk[c])?mk[c].slice(0,90):[])),x=cerca(p,k,(n,c)=>o.has(n)&&m[c].has(n));
+ if(typeof x!=='object'&&typeof cerca(p,k,n=>o.has(n))==='object'){ev('segna',{p:i,k});return draw()}
+ const fr=caso(SQ[k]),nk=kb(k);S.msg=p.n+' chiama '+nk.toLowerCase()+'!';S.q=fr[0];ev('chiama',{p:i,n:p.n,k,nk,fr});
+ blocca({f:'sus',p:i,n:p.n,k,nk,fr,m:m.map(a=>[...a])},SUS[k],verdetto);draw()}
+function verdetto(){const l=S.lock;if(!l||S.scr!=='game')return;const{p:i,k,nk,n}=l,p=S.pl[i],o=new Set(S.out),m=l.m.map(a=>new Set(a)),x=cerca(p,k,(n,c)=>o.has(n)&&m[c].has(n));
+ if(typeof x==='object'){const pt=k===6?S.cfg.pt[S.tq]:S.cfg.p[k];S.left[k]--;p.pt+=pt;p.vin++;if(k===6){p.tw.push(x.c);S.tq++}else{p.w[x.c][x.r].push(k);p.last=[x.c,x.r]}
+  S.msg=nk+' per '+n+'! '+PUNTI(pt)+'.';S.q=caso(k===6?Q.tom:Q.win);ev('win',{p:i,n,k,nk,q:S.q});blocca({f:'win',p:i,n,k,nk,pt,nums:x.nums,q:S.q},k===6?9000:k>3?4200:3400,()=>S.left[k]?libera():k===6?(fine(),draw()):finiti(k));return draw()}
+ let w=x;const f=[];p.c.forEach((c,j)=>c.forEach(n=>{if(m[j].has(n)&&!o.has(n))f.push(n)}));if(w==='no'&&f.length)w='mai';
+ p.err++;const ml=S.cfg.mal?S.cfg.mp:0;p.pt-=ml;S.msg='Falso allarme di '+n+': '+(w==='mai'?SCUSE.mai(f[0]):k===6&&w==='no'?'la cartella non è completa':SCUSE[w])+'.'+(ml?' Malus: '+PUNTI(-ml)+'.':'');S.q=caso(Q.err);ev('err',{n,m:S.msg,q:S.q});blocca({f:'err',p:i,n,k,m:S.msg,q:S.q},3600,libera);draw()}
+function finiti(k){ev('fin',{k});blocca({f:'fin',k,q:k<5?caso(['Chi c’è, c’è. Ora si punta più in alto.','Il banco saluta e ringrazia.','Chi ha dormito, ha perso.']):'Adesso resta solo la tombola!'},3400,libera);draw()}
+function libera(){S.lock=null;S.next=Math.max(S.next||0,Date.now()+4000);const x=attesaC.shift();draw();if(x)chiama(...x)}
+function premi(){const o=[],mx=(f,t,d)=>{const v=S.pl.map(f),m=Math.max(...v);if(m<1)return;const c=S.pl.filter((_,i)=>v[i]===m);if(c.length<S.pl.length||c.length===1)o.push([t,c.map(p=>p.n).join(', '),d(m)])};const O=new Set(S.out);
+ mx(p=>p.vin,'Il più Gabrillante',v=>v+(v===1?' combinazione chiamata':' combinazioni chiamate'));mx(p=>p.err,'Grilletto facile',v=>v+(v===1?' chiamata a vuoto':' chiamate a vuoto'));
+ mx(p=>p.tw.length?0:Math.max(...p.c.map(c=>c.filter(n=>O.has(n)).length)),'A un passo dalla gloria',v=>v===15?'Aveva tutti i 15 numeri… ma la tombola è andata ad altri':v+' numeri su 15 usciti nella cartella migliore');mx(p=>p.vin||p.err?0:1,'Il diplomatico',()=>'Mai una chiamata, sempre con classe');return o}
+function fine(){clearTimeout(giraT);clearTimeout(lockT);S.lock=null;attesaC=[];S.spin=0;S.scr='end';S.premi=premi()}
+
+/* ---------- memoria del singolo telefono: cartelle in preparazione e numeri segnati ---------- */
+function mio(){if(!S.gid||me<0)return;if(L.gid!==S.gid){const s=rd('gt-mio'+(CODE?'':'-h'),{});L=s.gid===S.gid?s:{gid:S.gid,c:Array.from({length:S.cfg.nc},()=>[]),cur:0,ok:false,m:{},mix:s.mix||[]}}}
+const salva=()=>wr('gt-mio'+(CODE?'':'-h'),L);
+const segnati=()=>S.pl[me].c.map((_,c)=>L.m[c]||[]);
+
+/* ---------- eventi: suoni, voce e schermate ---------- */
+let le,coda=[],ovT=0;
+function eventi(){const e=S.evs;if(le===undefined){le=S.en;return}for(const[i,k,d]of e){if(i<=le)continue;le=i;const mia=d.p===me&&me>=0;
+ if(k==='spin')suona('spin');else if(k==='num'){coda=[];chiudi();suona('num');parla(d.n+'! '+SM[d.n-1][0]+'. '+SM[d.n-1][1],1)}
+ else if(k==='chiama'){coda=[];chiudi();suona('sus',SUS[d.k]/1000);parla(d.n+' chiama '+d.nk+'! '+d.fr.join(' '),1);if(d.k===6)vibra([80,80,80,80,300])}
+ else if(k==='win'){suona(d.k===6?'tom':'win');parla((d.k===6?'È tombola! ':'')+d.nk+' per '+d.n+'! '+d.q,1);if(mia)vibra(d.k===6?[200,80,200,80,500]:[90,60,90])}
+ else if(k==='fin'){suona('fin');parla(KP[d.k]+'!')}
+ else if(k==='err'){suona('err');parla(d.m+' '+d.q,1);if(mia)vibra(400)}
+ else if(mia)mostra('no',`<div><h1 class="big">${k==='tardi'?'Troppo tardi!':'Prima segna!'}</h1><p>${k==='tardi'?KP[d.k]||'Tombole finite':'I numeri ci sono, ma non li hai segnati tutti sulla cartella. Nessun malus: segna e richiama.'}</p></div>`,2600)}}
+const vibra=x=>{try{navigator.vibrate?.(x)}catch{}};
+function mostra(c,h,ms){coda.push([c,h,ms]);if(!ovT)avanti()}
+function avanti(){const x=coda.shift();clearTimeout(ovT);ovT=0;if(!x){ov.className='';ov.innerHTML='';if(vedi)tabOv();return}ov.className='v '+x[0];ov.innerHTML=x[1];ovT=setTimeout(avanti,x[2])}
+function chiudi(){clearTimeout(ovT);ovT=0;coda=[];avanti()}
+ov.addEventListener('click',()=>{if(ovT)avanti();else{vedi=false;ov.className='';ov.innerHTML=''}});
+/* schermata bloccata: segue lo stato della partita, quindi è identica su tutti i telefoni e si toglie da sola */
+let lkId='';
+function bloccoV(si){const l=si&&S.lock;if((l?.id||'')===lkId)return;lkId=l?.id||'';if(!l){lk.className='';lk.innerHTML='';return}vedi=false;const mia=l.p===me&&me>=0,T=l.k===6,sec=l.ms/1000;
+ lk.className='v '+l.f+(T?' tom':'');
+ if(l.f==='sus'){const q=l.fr.length,d=sec/q;lk.innerHTML=`<div>${gab()}<p>${esc(l.n)} chiama</p><h1 class="big">${l.nk}${T?'…':'!'}</h1><div class="tl">${Array.from({length:T?15:l.k},(_,i)=>`<b style="animation-delay:${(.3+i*(sec-1)/(T?15:l.k)).toFixed(2)}s">?</b>`).join('')}</div><div class="sl">${l.fr.map((x,i)=>`<p style="animation:${i<q-1?'fra':'ent'} ${i<q-1?d.toFixed(2):'.4'}s ${(i*d).toFixed(2)}s both">${esc(x)}</p>`).join('')}</div></div>`}
+ else if(l.f==='win'&&T)lk.innerHTML=`<div class="raggi"></div>${Array.from({length:70},(_,i)=>`<i class="cf" style="left:${(i*37%100)}%;background:${['#fff','#d8372f','#1257a0','#ff9a1f'][i%4]};animation-duration:${(2.4+i%7*.35).toFixed(2)}s;animation-delay:-${(i*.41%4).toFixed(2)}s"></i>`).join('')}<div>${gab()}<h1 class="big sal">${[...'TOMBOLA!'].map((c,i)=>`<span style="animation-delay:${i*.09}s">${c}</span>`).join('')}</h1><p class="nome">${esc(mia?'Gabrillante, è tua!':l.n)}</p>${rigaV(l.nums)}<p>${l.nk==='Tombola'?'':l.nk+', '}${PUNTI(l.pt)}. ${esc(l.q)}</p></div>`;
+ else if(l.f==='win')lk.innerHTML=`<div>${gab()}<p>${esc(mia?'Gabrillante, l’hai fatta!':l.n)}</p><h1 class="big">${l.nk}!</h1>${rigaV(l.nums)}<p>${PUNTI(l.pt)}. ${esc(l.q)}</p></div>`;
+ else if(l.f==='err')lk.innerHTML=`<div>${gab()}<h1 class="big">Falso allarme!</h1><p>${esc(l.m)}</p><p>${esc(l.q)}</p></div>`;
+ else lk.innerHTML=`<div>${gab()}<h1 class="big">${KP[l.k]}!</h1><p>${esc(l.q)}</p></div>`}
+const rigaV=a=>{const O=new Set(S.out);return`<div class="cart">${a.map(n=>`<b class="${O.has(n)?'on':''}">${n}</b>`).join('')}</div>`};
+const gab=()=>'<svg class="g" role="img" aria-label="Gabri, il presentatore"><use href="#gabri"/></svg>';
+function tabOv(){ov.className='v tb';ov.innerHTML=`<div class="tb"><h1>Usciti ${S.out.length} su 90</h1>${tab()}<button class="go">Torna alla cartella</button></div>`}
+
+/* ---------- schermate ---------- */
+const btn=(a,t,c='',dis=0,v='')=>`<button id="b-${a}${v}" class="${c}" data-a="${a}" data-v="${v}" ${dis?'disabled':''}>${t}</button>`;
+const opt=(a,v,t,on,c='')=>`<button id="o-${a}${v}" class="opt ${c}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}">${t}</button>`;
+const host_=(t,q,xl)=>`<div class="pr ${xl?'xl':''}"><svg role="img" aria-label="Gabri, il presentatore"><use href="#gabri"/></svg><div aria-live="polite"><span>${esc(t)}</span>${q?`<i>${esc(q)}</i>`:''}</div></div>`;
+const tvV=()=>tv||me<0;
+const PALL=[['#ffcb2e',35,68],['#fff',52,74],['#ff6a55',66,64],['#8fd0ff',44,56],['#fff',60,50],['#ffcb2e',30,52]];
+const ruota=g=>`<svg class="dr ${g?'gira':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50L24 97H76Z" fill="#0a3a70"/><circle cx="50" cy="48" r="42" fill="#fff" fill-opacity=".16"/><g class="in">${PALL.map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="8.5" fill="${c}" stroke="#10203a" stroke-width="1.5"/>`).join('')}</g><g fill="none" stroke="#ffcb2e" stroke-width="3"><circle cx="50" cy="48" r="42"/><ellipse cx="50" cy="48" rx="24" ry="42"/><path d="M8 48H92M50 6V90"/></g><circle cx="50" cy="48" r="6" fill="#d8372f"/></svg>`;
+const SEG=[['Fagiolo','<path d="M9 23C4 10 17 2 27 8C38 13 41 27 33 34C27 39 20 34 21 27C22 21 12 30 9 23Z" fill="#a8432a" stroke="#6b2413" stroke-width="1.5"/><path d="M15 12q6-4 12 1" stroke="#e59a7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'],['Mandarino','<circle cx="21" cy="22" r="17" fill="#ff9a1f" stroke="#c76a00" stroke-width="1.5"/><path d="M21 5q5-5 10-2q-2 6-10 4" fill="#3d9a45"/><path d="M10 17q3-7 9-8" stroke="#ffd08a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'],['Moneta','<circle cx="21" cy="21" r="18" fill="#ffcb2e" stroke="#b98600" stroke-width="2"/><circle cx="21" cy="21" r="13.5" fill="none" stroke="#b98600" stroke-width="1.5"/>'],['Cornetto','<path d="M8 6C20 2 34 8 35 22C35 31 30 38 24 39C29 30 25 20 9 16Z" fill="#e0291f" stroke="#8d120c" stroke-width="1.5"/><path d="M6 5h6v12H6z" fill="#ffcb2e" stroke="#b98600"/>']];
+const segno=i=>`<svg viewBox="0 0 42 42" aria-hidden="true">${SEG[i]?.[1]||SEG[0][1]}</svg>`,seg=()=>rd('gt-segno',0);
+/* tipo: 'gioco' si tocca, altrimenti si guarda */
+function cartella(card,ci,gioco){const p=S.pl[me],g=Array(27).fill(null);card.forEach((n,i)=>{const[r,c]=SLOT[i];g[r*9+c]=n});const mk=gioco?L.m[ci]||[]:[],w=gioco?p.w[ci]:null;const vuote=[4,4,4];
+ if(!gioco)SLOT.forEach(([r,c],i)=>{if(i>=card.length)g[r*9+c]=0});
+ const note=[];if(w)w.forEach((a,r)=>{if(a.length)note.push('Riga '+(r+1)+': '+KN[a.at(-1)].toLowerCase()+(bloc(p,ci,r,3)?(S.cfg.riga==='una'?', chiusa':', ora bloccata'):''))});
+ return`<div class="cart">${g.map((n,i)=>{const r=i/9|0;if(n===null)return`<i class="${w&&w[r].length?bloc(p,ci,r,3)?'b':'w':''}"></i>`;if(!n)return'<b class="v"></b>';if(!gioco)return`<b>${n}</b>`;const on=mk.includes(n);
+  return`<button data-a="segna" data-v="${ci}:${n}" aria-pressed="${on}" class="${on?'sg':''}" aria-label="${n}${on?', segnato':''}">${on?segno(seg()):''}<span style="${on?'color:#fff;-webkit-text-stroke:3.5px #10203a;paint-order:stroke fill':''}">${n}</span></button>`}).join('')}</div>${note.length?`<p class="nota">${note.join('. ')}.</p>`:''}`}
+const tab=()=>{const O=new Set(S.out),u=S.out.at(-1);return`<div class="tab90">${[1,6,31,36,61,66].map(a=>`<div>${[0,10,20].map(d=>[0,1,2,3,4].map(k=>{const n=a+d+k;return`<span class="${n===u&&!S.spin?'ul':O.has(n)?'on':''}">${n}</span>`}).join('')).join('')}</div>`).join('')}</div>`};
+const auB=()=>`<button id="b-audio" class="sn" data-a="audio" aria-label="Voce e suoni" aria-pressed="${auOn()}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${auOn()?'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>'}</svg></button>`;
+const esci=()=>CODE?'':esco?btn('esci2','Sì, chiudi','hot')+btn('resta','No'):btn('esci','Esci');
+const ord=()=>[...S.pl].sort((a,b)=>b.pt-a.pt),rank=()=>`<ol class="rk pt">${ord().map(p=>`<li><span>${esc(p.n)}</span><span>${num(p.pt)}</span></li>`).join('')}</ol>`;
+/* i punti vanno a mezzi e si possono anche scrivere; le quantità restano intere */
+const step=(k,v,l)=>{const d=k==='sd'?5:'nNs'.includes(k[0])?1:.5;return`<div class="st ${d<1?'pu':''}" role="group" aria-label="${l}">${btn('st','−','',0,k+':-'+d)}${d<1?`<input id="v-${k}" data-p="${k}" inputmode="decimal" maxlength="5" value="${num(v)}" aria-label="${l}">`:`<span>${v}</span>`}${btn('st','+','',0,k+':'+d)}</div>`};
+const net_=()=>nmsg?`<p role="status">${esc(nmsg)}</p>`:'';
+const qrV=()=>{if(!self.qrcode)return'';const x=self.qrcode(0,'M');x.addData(link());x.make();return`<div class="qr">${x.createSvgTag({cellSize:6,margin:2,scalable:true})}</div>`};
+
+function setup(){if(CODE)return attesa('Chi ha creato la partita sta cambiando le regole.');const c=S.cfg;
+ return`<h1>GabriTombola</h1>${host_(Q.ciao[0],'Scegli le regole e apri la stanza.',1)}
+ <h2>Tu</h2><input id="nome" maxlength="16" value="${esc(c.nome)}" placeholder="Il tuo nome" aria-label="Il tuo nome"><div class="row" style="margin-top:8px">${opt('io',1,'Gioco anch’io',c.io)}${opt('io',0,'Conduco e basta',!c.io)}</div>
+ <h2>Cartelle a testa</h2><div class="row">${[1,2,3,4].map(n=>opt('nc',n,n,c.nc===n)).join('')}</div>
+ <h2>Combinazioni e punti</h2><div class="rg"><span></span><span class="h">Quante</span><span class="h">Punti</span>${[2,3,4,5].map(k=>`<b>${KN[k]}</b>${step('n'+k,c.n[k],'Quante: '+KN[k])}${step('p'+k,c.p[k],'Punti: '+KN[k])}`).join('')}</div><p>I punti vanno di mezzo in mezzo: tocca il numero per scriverlo. Metti 0 in “Quante” per togliere una combinazione.</p>
+ <h2>Tombole</h2><div class="row">${opt('tm',0,'Una sola',!c.tm)}${opt('tm',1,'Più tombole',c.tm)}</div><div class="rg r2">${c.tm?`<b>Numero di tombole</b>${step('N',nTom(),'Numero di tombole')}`:''}${Array.from({length:nTom()},(_,i)=>`<b>${c.tm?(i+1)+'ª tombola':'Tombola'}, punti</b>${step('t'+i,c.pt[i],'Punti: '+(i+1)+'ª tombola')}`).join('')}</div>${c.tm?`<p>${S.pl.length>1?'Siete in '+S.pl.length+': al massimo '+S.pl.length+' tombole, una per giocatore.':'Al massimo una per giocatore: se poi siete in meno, il numero si abbassa da solo.'}</p>`:''}
+ <h2>Chi gira la ruota</h2><div class="row">${opt('giro','mano','La giro io',c.giro==='mano')}${opt('giro','auto','Da sola, a tempo',c.giro==='auto')}</div>${c.giro==='auto'?`<div style="height:8px"></div>${Object.entries(RT).map(([k,m])=>opt('ritmo',k,m[0]+`<span>${m[1]}</span>`,c.ritmo===k,'mode')).join('')}<div class="rg r2">${c.ritmo==='cost'?`<b>Un numero ogni (secondi)</b>${step('sc',c.sc,'Secondi tra un numero e l’altro')}`:(k=>`<b>Prima fase, secondi</b>${step(k[0],c[k[0]],'Secondi nella prima fase')}<b>Seconda fase, secondi</b>${step(k[1],c[k[1]],'Secondi nella seconda fase')}<b>Si cambia dopo (numeri usciti)</b>${step('sd',c.sd,'Numeri usciti prima del cambio')}`)(c.ritmo==='ral'?['s1','s2']:['s2','s1'])}</div><p>Puoi sempre mettere in pausa. Durante una chiamata il tempo si ferma da solo.</p>`:''}
+ <h2>Terno, quaterna e cinquina sulla stessa riga</h2>${Object.entries(RG).map(([k,m])=>opt('riga',k,m[0]+`<span>${m[1]}</span>`,c.riga===k,'mode')).join('')}
+ <h2>Chiamata sbagliata</h2><div class="row">${opt('mal',0,'Nessun malus',!c.mal)}${opt('mal',1,'Con malus',c.mal)}</div>${c.mal?`<div class="rg" style="margin-top:10px;grid-template-columns:1fr auto"><b>Punti tolti</b>${step('mp',c.mp,'Punti tolti')}</div>`:''}
+ <h2>Audio</h2>${btn('prova','Prova rullo e voce','wide')}<p>Suona il tablet, se c’è; altrimenti questo telefono.</p>
+ ${btn('stanza','Apri la stanza','go wide')}`}
+function attesa(t){return`<h1>GabriTombola</h1>${host_(t,'Io intanto mescolo i numeri.',1)}${net_()}<p id="svc" class="svc">${svc()}</p>`}
+function joinV(){const mia=rd('gt-partita',null)?.code===CODE;return`<h1>GabriTombola</h1>${host_(Q.ciao[0],'Scrivi il tuo nome ed entra nella stanza '+CODE+'.',1)}${net_()}<input id="jn" maxlength="16" value="${esc(rd('gt-nome',''))}" placeholder="Il tuo nome" aria-label="Il tuo nome">${btn('entra','Entra e gioca','go wide')}${btn('tabellone','Usa questo schermo come tabellone','wide')}<p>Scegli il tabellone sul tablet: mostra i numeri usciti e fa parlare Gabri.</p>${mia?btn('ospita','Torna a gestire la stanza','wide'):''}`}
+function lobby(){const n=S.pl.length;return`<h1>${CODE&&!tv?'Sei nella stanza':S.net?'Inquadrate il QR code':'Versione di prova'}</h1>${net_()}${S.net?(!CODE||tv?qrV()+`<p class="lk">${esc(link())}</p>`:'')+(CODE?'':btn('copia','Copia il link','wide')+'<p>Dal tablet apri lo stesso link e scegli “Usa questo schermo come tabellone”.</p>'):'<p>Qui giochi da solo contro parenti finti. Con i telefoni veri si gioca dal link di GitHub.</p>'}
+ <h2>${n===1?'1 giocatore':n+' giocatori'}${S.tv?', tabellone collegato':''}</h2>${S.cfg.tm?`<p>Tombole in palio: ${n>1?nTom():S.cfg.nt}</p>`:''}<ul class="rk">${S.pl.map((p,i)=>`<li><span>${esc(p.n)}</span>${p.bot&&!CODE?btn('via','Togli','',0,i):p.bot?'<em>finto</em>':''}</li>`).join('')}</ul>
+ ${tv?btn('prova','Prova rullo e voce','wide'):''}${CODE?'<p>Tra poco si creano le cartelle.</p>':btn('carte','Tutti dentro: create le cartelle','go wide',n<1)+btn('bot','Aggiungi un parente finto','wide',S.pl.filter(p=>p.bot).length>=BOT.length)+btn('regole','Cambia le regole','wide')}${S.net?`<p id="svc" class="svc">${svc()}</p>`:''}`}
+function carte(){const pr=S.pl.filter(p=>p.ok).length,tot=S.pl.length;const lista=`<h2>Pronti ${pr} su ${tot}</h2><ul class="rk">${S.pl.map(p=>`<li><span>${esc(p.n)}</span><em>${p.ok?'Pronto':'Sta scegliendo…'}</em></li>`).join('')}</ul>`;
+ const capo=CODE?'':btn('inizia','Inizia la partita','go wide',pr<tot)+(pr<tot&&(me<0||S.pl[me].ok)?btn('riempi','Completa a caso chi manca','wide'):'');
+ if(tvV())return`<h1>Si creano le cartelle</h1>${net_()}${host_('Scegliete i vostri 15 numeri fortunati.','Ognuno i suoi, senza sbirciare.',1)}${lista}${capo}`;
+ if(L.ok)return`<h1>Le tue cartelle</h1>${net_()}${L.c.map((c,i)=>cartella(c,i)).join('')}<h2>Con cosa segni i numeri</h2><div class="seg">${SEG.map((s,i)=>`<button id="sg${i}" data-a="sg" data-v="${i}" aria-label="${s[0]}" aria-pressed="${seg()===i}">${segno(i)}</button>`).join('')}</div>${btn('modifica','Cambia i numeri','wide')}${lista}${CODE?'<p>Si parte appena sono tutti pronti.</p>':capo}`;
+ const c=L.c[L.cur],n=c.length,piene=L.c.every(x=>x.length===15),dop=piene&&new Set(L.c.map(x=>x.join())).size<L.c.length;
+ return`<div class="top"><h1>${S.cfg.nc>1?'Cartella '+(L.cur+1):'La tua cartella'}</h1><b class="big" role="status">${n}/15</b></div>${net_()}${S.cfg.nc>1?`<div class="row" style="margin-top:8px">${L.c.map((x,i)=>opt('cur',i,(i+1)+'ª '+(x.length===15?'pronta':x.length+'/15'),i===L.cur)).join('')}</div>`:''}
+ ${cartella(c,L.cur)}<p>Tocca 15 numeri: si mettono in ordine da soli, nelle stesse caselle per tutti.</p>
+ <div class="pick">${Array.from({length:90},(_,i)=>i+1).map(k=>`<button data-a="num" data-v="${k}" aria-pressed="${c.includes(k)}" ${n===15&&!c.includes(k)?'disabled':''}>${k}</button>`).join('')}</div>
+ <div class="row">${btn('caso',n&&n<15?'Completa a caso':'Tutti a caso')}${btn('svuota','Svuota','',!n)}</div>${dop?'<p role="status">Hai due cartelle identiche: cambia almeno un numero.</p>':''}${piene?btn('pronto','Ho finito','go wide',dop):S.cfg.nc>1&&n===15?btn('cur','Vai alla prossima','go wide',0,L.c.findIndex(x=>x.length<15)):btn('pronto','Ho finito','go wide',1)}`}
+const pallina=()=>S.spin||!S.out.length?ruota(S.spin):`<div class="ball ${nuova?'pop':''}">${S.out.at(-1)}</div>`;
+const prec=n=>{const a=S.spin?S.out.slice(-n):S.out.slice(-n-1,-1);return a.length?`<div class="pre">${[...a].reverse().map(x=>`<b>${x}</b>`).join('')}</div>`:''};
+const giraB=()=>CODE?'':S.out.length>89?btn('chiudi','Numeri finiti: vedi il risultato','go wide'):S.cfg.giro==='auto'?btn('pausa',S.pausa?'Riprendi':'Metti in pausa',S.pausa?'go':''):btn('gira',S.spin?'Gira…':S.out.length?'Gira la ruota':'Gira la ruota, si parte!','go',S.spin);
+const kb=k=>k===6&&S.tq>0?(S.tq+1)+'ª tombola':KN[k];
+function gioco(){const p=S.pl[me];return`<div class="top"><b>${esc(p.n)}<small>${PUNTI(p.pt)}, ${ord().indexOf(p)+1}º posto</small></b><span class="row">${esco?'':btn('vedi','Usciti '+S.out.length)+auB()}${esci()}</span></div>${net_()}
+ ${host_(S.msg,S.pausa&&S.cfg.giro==='auto'?'Pausa! Io intanto prendo un caffè.':S.q)}<div class="ult">${pallina()}<div>${prec(5)}${giraB()}</div></div>${p.c.map((c,i)=>cartella(c,i,1)).join('')}
+ <div class="bz"><div>${KS.filter(k=>S.left[k]>0).map(k=>`<button id="b-k${k}" class="${k===6?'t':''}" data-a="chiama" data-v="${k}">${kb(k)}<small>${S.left[k]===1?'resta 1':'restano '+S.left[k]}</small></button>`).join('')}</div></div>`}
+function tvG(){return`<div class="tvg"><div class="tvl">${tab()}</div><div class="tvr"><div class="top"><b>Usciti ${S.out.length} su 90</b><span class="row">${esco?'':auB()}${esci()}</span></div>${net_()}${pallina()}${prec(5)}${host_(S.msg,S.pausa&&S.cfg.giro==='auto'?'Pausa! Io intanto prendo un caffè.':S.q)}${giraB()}
+ <div class="rim">${KS.filter(k=>k===6||S.cfg.n[k]).map(k=>`<div class="${S.left[k]?'':'z'}"><b>${S.left[k]}</b>${kb(k)}</div>`).join('')}</div>${rank()}</div></div>`}
+function fineV(){const o=ord(),w=o.filter(p=>p.pt===o[0].pt);return`<h1>${w.length>1?'Pareggio: '+w.map(p=>esc(p.n)).join(', '):esc(w[0].n)+', sei Gabrillante!'}</h1>${net_()}${host_(w.length>1?'Un pareggio! Qui serve la rivincita.':'Applausi! '+PUNTI(o[0].pt)+' portati a casa.','Usciti '+S.out.length+' numeri su 90.',1)}<h2>Classifica finale</h2>${rank()}<h2>I premi di Gabri</h2><ul class="pz">${S.premi.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}<span>${esc(x[2])}</span></li>`).join('')}</ul>${CODE?'<p>La rivincita la avvia chi ha creato la partita.</p>':btn('stesse','Rivincita con le stesse cartelle','go wide')+btn('carte','Rivincita con cartelle nuove','wide')+btn('esci2','Torna alla stanza','wide')}`}
+let nuova=false,nv=0,scr0='';
+function draw(){if(!CODE)me=S.pl.findIndex(p=>p.id==='host');mio();nuova=(S.out?.length||0)>nv&&!S.spin;nv=S.spin?nv:S.out?.length||0;const f=document.activeElement?.id,g=S.scr==='game';
+ const aperta=!CODE||joined&&S.code;document.documentElement.classList.toggle('tv',!!aperta&&g&&tvV());app.className=aperta&&g&&!tvV()?'play':'';
+ const sc=document.querySelector('.tvr .rk')?.scrollTop;
+ app.innerHTML=CODE&&!joined?joinV():CODE&&!S.code?attesa('Sto cercando la stanza.'):S.scr==='setup'?setup():S.scr==='lobby'?lobby():S.scr==='cards'?carte():g?(tvV()?tvG():gioco()):fineV();
+ if(sc)document.querySelector('.tvr .rk')?.scrollTo(0,sc);if(f)$(f)?.focus({preventScroll:true});if(S.scr!==scr0){scr0=S.scr;scrollTo(0,0)}if(vedi&&!ovT)g?tabOv():(vedi=false,avanti());
+ if(!CODE){wr('gt-partita',S);cast()}bloccoV(aperta&&g);eventi()}
+
+/* giro automatico: il tempo va da un numero al successivo, giro della ruota compreso */
+const ogni=()=>{const c=S.cfg,p=S.out.length<c.sd;return c.ritmo==='cost'?c.sc:(c.ritmo==='ral')===p?c.s1:c.s2};
+setInterval(()=>{if(CODE||S?.scr!=='game'||S.cfg.giro!=='auto'||S.pausa||S.spin||S.lock||esco||S.out.length>89||Date.now()<S.next)return;gira()},400);
+const A={giro:v=>{S.cfg.giro=v},ritmo:v=>{S.cfg.ritmo=v},pausa:()=>{S.pausa=S.pausa?0:1;S.next=Date.now()+1500},
+ prova:()=>{AU=true;wr('gt-audio',true);audio();setTimeout(()=>{suona('spin');parla('Buonasera! Io sono Gabriele, e questa è GabriTombola.')},150);setTimeout(()=>{const b=$('b-prova'),v=!!self.speechSynthesis&&speechSynthesis.getVoices().length>0;if(b)b.textContent=ac?.state!=='running'?'Qui i suoni sono bloccati: prova dal link di GitHub':v?'Lo senti? Se no, alza il volume':'Rullo acceso, ma qui manca la voce'},700)},io:v=>{S.cfg.io=+v},nc:v=>{S.cfg.nc=+v},riga:v=>{S.cfg.riga=v},mal:v=>{S.cfg.mal=+v},
+ tm:v=>{S.cfg.tm=+v},
+ st:v=>{const[k,d]=v.split(':'),c=S.cfg;if(k==='sd')c.sd=Math.max(5,Math.min(85,c.sd+ +d));else if(k[0]==='s')c[k]=Math.max(6,Math.min(60,c[k]+ +d));else if(k==='N')c.nt=Math.max(2,Math.min(Math.max(2,maxT()),nTom()+ +d));else if(k[0]==='n')c.n[k[1]]=Math.max(0,Math.min(9,c.n[k[1]]+ +d));else scrivi(k,Math.max(.5,Math.min(k==='mp'?99:999,leggi(k)+ +d)))},
+ stanza:()=>{const n=S.cfg.nome.trim()||'Gabri';wr('gt-nome',S.cfg.nome.trim());S.net=NET;S.code??=Array.from({length:5},()=>caso([...'ABCDEFGHLMNPRSTUVZ'])).join('');S.pl=S.pl.filter(p=>p.id!=='host');if(S.cfg.io)S.pl.unshift({id:'host',n});if(!NET)while(S.pl.filter(p=>p.bot).length<3)bot();S.scr='lobby';host()},
+ regole:()=>{S.scr='setup'},via:v=>{S.pl.splice(+v,1)},bot,carte:()=>{apriCarte()},copia:()=>{navigator.clipboard?.writeText(link()).then(()=>{const b=$('b-copia');if(b)b.textContent='Link copiato'},()=>{});return 1},
+ entra:()=>{wr('gt-nome',$('jn').value.trim()||'Ospite');entra();return 1},tabellone:()=>{entra('tv');return 1},ospita:()=>{location.replace(location.href.split(/[?#]/)[0]+'?o='+Date.now().toString(36));return 1},
+ cur:v=>{L.cur=+v;salva()},num:v=>{const c=L.c[L.cur],n=+v,i=c.indexOf(n);if(i>=0)c.splice(i,1);else if(c.length<15)c.push(n);c.sort((a,b)=>a-b);salva()},caso:()=>{const c=L.c[L.cur];L.c[L.cur]=casuale(c.length<15?c:[]);salva()},svuota:()=>{L.c[L.cur]=[];salva()},
+ pronto:()=>{L.ok=true;salva();send('carte',L.c)},modifica:()=>{L.ok=false;salva();send('riapri')},sg:v=>wr('gt-segno',+v),
+ riempi:()=>{S.pl.forEach(p=>{if(!p.ok){p.c=Array.from({length:S.cfg.nc},()=>casuale());p.ok=1}})},inizia:()=>{if(S.pl.every(p=>p.ok))inizia()},stesse:()=>{S.gid=rid(6);inizia()},
+ gira:()=>gira(),chiudi:()=>fine(),segna:v=>{const[c,n]=v.split(':').map(Number),a=L.m[c]??=[],i=a.indexOf(n);i<0?a.push(n):a.splice(i,1);salva()},chiama:v=>{send('chiama',{k:+v,m:segnati()})},
+ vedi:()=>{vedi=!vedi;if(!vedi)avanti()},audio:()=>{AU=!auOn();wr('gt-audio',AU);if(AU)audio();else{try{speechSynthesis.cancel()}catch{}nodi.forEach(o=>{try{o.stop()}catch{}})}},
+ esci:()=>{esco=true},resta:()=>{esco=false},esci2:()=>{esco=false;clearTimeout(giraT);clearTimeout(lockT);S.lock=null;attesaC=[];chiudi();S.spin=0;S.scr='lobby'}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(!A[b.dataset.a]?.(b.dataset.v))draw()});
+app.addEventListener('input',e=>{const k=e.target.dataset.p;if(k){const v=mezzi(e.target.value,k==='mp'?99:999);if(v){scrivi(k,v);wr('gt-partita',S)}return}if(e.target.id==='nome'){S.cfg.nome=e.target.value;wr('gt-partita',S)}});
+app.addEventListener('change',e=>{const k=e.target.dataset.p;if(k)e.target.value=num(leggi(k))});
+app.addEventListener('focusin',e=>{if(e.target.dataset.p)e.target.select()});
+function boot(d){if(CODE){S=fresh();const r=rd('gt-ruolo',null);draw();if(r?.c===CODE)entra(r.tv?'tv':'');return}
+ S=d?.scr?d:rd('gt-partita',null);if(S?.ver===1&&S.cfg?.p)S=fresh({...fresh().cfg,...S.cfg,pt:[S.cfg.p[6]||50,S.cfg.p[7]||30,...PT.slice(2)]});if(S?.ver===VER&&S.cfg)S.cfg={...fresh().cfg,...S.cfg};if(S?.ver!==VER||!S.cfg||!S.scr)S=fresh();if(S.net&&!NET)S=fresh(S.cfg);S.pausa=1;if(S.lock){const f=S.lock.f;S.scr!=='game'?S.lock=null:lockT=setTimeout(f==='sus'?verdetto:()=>S.left[6]?libera():(fine(),draw()),1500)}if(S.spin){S.spin=0;S.msg='Ruota ferma: si rigira!';S.q=''}draw();if(S.net&&S.scr!=='setup')host()}
+const avvia=d=>{try{boot(d)}catch(e){console.error(e);try{localStorage.removeItem('gt-partita')}catch{}S=fresh();draw()}};
+const H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(avvia):avvia(H?.data);
+}</script></body></html>

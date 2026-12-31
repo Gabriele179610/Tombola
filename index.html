@@ -25,12 +25,12 @@ input{background:#fff;color:var(--k);padding:8px 12px;width:100%}
 .qr{background:#fff;border-radius:16px;padding:10px;width:min(300px,76vw);margin:14px auto}.qr svg{display:block;width:100%;height:auto}.lk{overflow-wrap:anywhere;text-align:center;user-select:all;-webkit-user-select:all}.svc{font-size:13px;text-align:center}
 .cart{background:#fff;border-radius:12px;padding:6px;margin:8px 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
 .cart>*{height:min(50px,12.4vw);border-radius:5px;display:grid;place-items:center;padding:0;min-height:0;position:relative}
-.cart i{background:var(--red)}.cart i.w{background:var(--y)}.cart i.b{background:#8c96a8}
+.cart i{background:var(--red)}.cart i.w{background:var(--y)}.cart i.b{background:#26324a;color:#fff}.cart i.w{color:var(--k)}.cart i svg.lu{position:static;width:60%;height:60%}
 .cart button,.cart b{background:#eef3fa;color:var(--k);font:800 min(22px,5.6vw)/1 Rubik,sans-serif}.cart b.v{background:#dde5f0}
 .cart svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}.cart button span{position:relative}
-.cart button.sg{background:#ffe08a;font-size:min(18px,4.7vw)}.cart button.sg svg{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+.cart button.bl{background:#b9c2d1}.cart button.sg{background:#ffe08a;font-size:min(18px,4.7vw)}.cart button.sg.bl{background:#d8c48a}.cart button.sg svg{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
 .play .pr{margin:6px 0}.play .pr>svg{width:60px;height:102px}.play .ult{margin:6px 0}.play .ult>div:last-child{flex:1;display:grid;gap:8px}.play .ball,.play .dr{width:88px;height:88px}.play .pre b{width:32px;height:32px;font-size:15px}.play #b-pausa{min-height:50px;font-size:18px}.play #b-gira{min-height:50px}.play .go.wide{margin:0}
-.nota{font-size:15px;margin:-2px 2px 8px}
+.nota{font-size:15px;line-height:1.3;margin:-1px 0 6px;padding:6px 10px;border-radius:9px;display:flex;gap:8px;align-items:center;background:var(--y);color:var(--k);font-weight:600}.nota.b{background:#26324a;color:#fff}.nota .lu{flex:none;width:20px;height:20px}
 .pick{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:8px 0}.pick button{padding:0;min-height:44px;border-radius:7px;font-size:16px;background:var(--dk)}.pick button[aria-pressed=true]{background:var(--y);color:var(--k);font-weight:800}
 .seg{display:flex;gap:8px}.seg button{flex:1;padding:4px;height:62px;background:var(--dk)}.seg svg{width:44px;height:44px}.seg [aria-pressed=true]{background:#fff}
 .ult{display:flex;align-items:center;gap:12px;margin:8px 0}.ball{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#ffe07a 34%,var(--y) 62%,#d99a00);color:var(--k);display:grid;place-items:center;font:400 50px/1 'Lilita One',Rubik,sans-serif}
@@ -182,7 +182,7 @@ const SLOT=[[0,0],[2,0],[1,1],[0,2],[2,2],[1,3],[0,4],[1,4],[2,4],[1,5],[0,6],[2
 const KN={2:'Ambo',3:'Terno',4:'Quaterna',5:'Cinquina',6:'Tombola'},KP={2:'Ambi finiti',3:'Terni finiti',4:'Quaterne finite',5:'Cinquine finite'},KS=[2,3,4,5,6];
 const riga=(c,r)=>c.filter((_,i)=>SLOT[i][0]===r);
 const RT={ral:['Prima veloci, poi lenti','All’inizio si corre, poi ogni numero pesa e c’è tempo per controllare.'],acc:['Prima lenti, poi veloci','Si parte con calma e si accelera verso il finale.'],cost:['Sempre uguale','Stesso tempo dall’inizio alla fine.']};
-const RG={libera:['Libera','La stessa riga può fare ambo, poi terno, quaterna e cinquina.'],last:['Non sulla riga appena usata','Terno, quaterna e cinquina vanno fatti su una riga diversa da quella della tua ultima combinazione.'],una:['Ogni riga vale una volta','Dopo una combinazione, quella riga serve solo per la tombola. Con una cartella a testa puoi farne al massimo tre.']};
+const RG={salta:['Si salta una combinazione','Dopo un ambo, su quella riga il terno è bloccato: lì puoi chiamare dalla quaterna. Dopo un terno, dalla cinquina.'],libera:['Libera','La stessa riga può fare ambo, poi terno, quaterna e cinquina.'],last:['Non sulla riga appena usata','Terno, quaterna e cinquina vanno fatti su una riga diversa da quella della tua ultima combinazione.'],una:['Ogni riga vale una volta','Dopo una combinazione, quella riga serve solo per la tombola. Con una cartella a testa puoi farne al massimo tre.']};
 const VER=2,$=i=>document.getElementById(i),app=$('app'),ov=$('ov'),lk=$('lk');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -194,7 +194,7 @@ const num=n=>String(n).replace('.',','),PUNTI=n=>num(n)+(Math.abs(n)===1?' punto
 const mezzi=(v,max)=>{const x=Math.round(parseFloat(String(v).replace(',','.'))*2)/2;return x>0?Math.min(max,x):null};
 let S,L={},joined=false,tv=false,me=-1,nmsg='',vedi=false,esco=false,netKO='';
 const PT=[50,30,20,15,10,...Array(11).fill(5)];
-const fresh=c=>({ver:VER,scr:'setup',pl:[],evs:[],en:0,cfg:c||{nome:rd('gt-nome',''),io:1,nc:1,n:{2:3,3:2,4:2,5:1},p:{2:5,3:10,4:15,5:25},tm:0,nt:2,pt:[...PT],giro:'mano',ritmo:'ral',sc:12,s1:9,s2:15,sd:30,riga:'last',mal:1,mp:5}});
+const fresh=c=>({ver:VER,scr:'setup',pl:[],evs:[],en:0,cfg:c||{nome:rd('gt-nome',''),io:1,nc:1,n:{2:3,3:2,4:2,5:1},p:{2:5,3:10,4:15,5:25},tm:0,nt:2,pt:[...PT],giro:'mano',ritmo:'ral',sc:12,s1:9,s2:15,sd:30,riga:'salta',rv:2,mal:1,mp:5}});
 /* le tombole: una sola, oppure tante, ognuna con i suoi punti; al massimo una per giocatore */
 const maxT=()=>S.pl.length>1?S.pl.length:16,nTom=()=>S.cfg.tm?Math.min(S.cfg.nt,maxT()):1;
 /* i punti si leggono e si scrivono con una sigla: p2 ambo, t0 prima tombola, mp malus */
@@ -209,7 +209,7 @@ const SQ={2:[['Un ambo? Vediamo, vediamo…'],['Fammi inforcare gli occhiali…'
  4:[['Quaterna! Roba seria.','Uno… due… tre… e il quarto?'],['Oh oh, qui si vola alto.','Silenzio, sto contando…']],
  5:[['Cinquina! Ho sentito bene?','Una riga intera… ne manca una da controllare…'],['Abbassate le luci, per favore.','Se è vera, vi giuro che mi commuovo…']],
  6:[['Fermi tutti! Qualcuno ha detto la parola magica.','Quindici numeri. Li controllo uno per uno…','Non respirate. Ultimo numero…'],['Signore e signori, il momento è solenne.','Se è vera, qui viene giù il palazzo…','Tre… due… uno…']]};
-const SCUSE={no:'non ha abbastanza numeri sulla stessa riga',riga:'quella riga è bloccata',gia:'quella riga ha già dato',mai:n=>'il '+n+' non è mai uscito'};
+const SCUSE={no:'non ha abbastanza numeri sulla stessa riga',riga:'quella riga ha il lucchetto',gia:'quella riga ha già dato',mai:n=>'il '+n+' non è mai uscito'};
 
 /* ---------- audio e voce, telefono per telefono ---------- */
 let ac=null,nodi=[],AU=null;
@@ -276,7 +276,7 @@ let net=null,qn=0,last='',since=0;const vivi=new Map(),ult=new Map();
 const cid=rd('gt-id','')||rid(14);wr('gt-id',cid);
 const lib=async u=>{for(const x of u){if(self.qrcode)return;await new Promise(r=>{const e=document.createElement('script');e.src=x;e.onload=e.onerror=r;document.head.append(e)})}};
 const libQ=()=>lib(['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js']);
-const codice=()=>CODE||S.code,link=()=>location.href.split(/[?#]/)[0]+'?v=4#'+codice(),awake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
+const codice=()=>CODE||S.code,link=()=>location.href.split(/[?#]/)[0]+'?v=5#'+codice(),awake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
 function cast(force){if(CODE||!net)return;const j=JSON.stringify(S);if(j===last&&!force)return;last=j;net.manda({s:j,q:qn=Math.max(qn+1,Date.now())})}
 function stato(){const n=net?.su?(CODE&&!S.code?'Cerco la stanza '+CODE+'…':''):CODE?'Mi collego…':'Apro la stanza…';if(n!==nmsg){nmsg=n;draw()}else svcUp();if(net?.su){CODE?ciao(1):cast(true)}}
 const svc=()=>'Servizi: '+(net?.cl.length?net.cl.map(c=>c.url.split('/')[2].split(':')[0].split('.').slice(-2)[0]+(c.up?' sì':' no')).join(', '):'in attesa'),svcUp=()=>{const e=$('svc');if(e)e.textContent=svc()};
@@ -319,7 +319,7 @@ let giraT=0;
 function gira(){if(S.scr!=='game'||S.spin||S.lock||S.out.length>89)return;S.spin=1;S.msg='La ruota gira…';S.q=caso(Q.gira);ev('spin');draw();clearTimeout(giraT);giraT=setTimeout(estrai,2700)}
 function estrai(){if(S.scr!=='game'||!S.spin)return;if(S.lock){giraT=setTimeout(estrai,900);return}const r=[];for(let n=1;n<91;n++)if(!S.out.includes(n))r.push(n);const n=caso(r);S.out.push(n);S.spin=0;S.next=Date.now()+ogni()*1000-2700;S.msg=n+', '+SM[n-1][0];S.q=SM[n-1][1];ev('num',{n});draw();
  const g=S.gid;S.pl.forEach(p=>{if(p.bot)setTimeout(()=>{if(S.scr!=='game'||S.gid!==g)return;const o=new Set(S.out),k=[...KS].reverse().find(k=>S.left[k]>0&&typeof cerca(p,k,n=>o.has(n))==='object');if(k)chiama(k,p.c.map(()=>[...S.out]),S.pl.indexOf(p))},5000+Math.random()*6000)})}
-const bloc=(p,c,r,k)=>S.cfg.riga==='una'?p.w[c][r].length>0:S.cfg.riga==='last'&&k>2&&!!p.last&&p.last[0]===c&&p.last[1]===r;
+const bloc=(p,c,r,k)=>S.cfg.riga==='salta'?p.w[c][r].length>0&&k===Math.max(...p.w[c][r])+1:S.cfg.riga==='una'?p.w[c][r].length>0:S.cfg.riga==='last'&&k>2&&!!p.last&&p.last[0]===c&&p.last[1]===r;
 /* cerca la riga giusta; a parità sceglie la meno avanti, così la migliore resta libera */
 function cerca(p,k,ok){let b=null,no='no';p.c.forEach((card,c)=>{if(k===6){if(!p.tw.includes(c)&&card.every(n=>ok(n,c)))b??={c,r:-1,nums:card};return}
  for(let r=0;r<3;r++){const a=riga(card,r),h=a.filter(n=>ok(n,c)).length;if(h<k)continue;if(p.w[c][r].some(x=>x>=k)){if(no==='no')no='gia';continue}if(bloc(p,c,r,k)){no='riga';continue}if(!b||h<b.h)b={c,r,nums:a,h}}});return b||no}
@@ -387,12 +387,18 @@ const PALL=[['#ffcb2e',35,68],['#fff',52,74],['#ff6a55',66,64],['#8fd0ff',44,56]
 const ruota=g=>`<svg class="dr ${g?'gira':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50L24 97H76Z" fill="#0a3a70"/><circle cx="50" cy="48" r="42" fill="#fff" fill-opacity=".16"/><g class="in">${PALL.map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="8.5" fill="${c}" stroke="#10203a" stroke-width="1.5"/>`).join('')}</g><g fill="none" stroke="#ffcb2e" stroke-width="3"><circle cx="50" cy="48" r="42"/><ellipse cx="50" cy="48" rx="24" ry="42"/><path d="M8 48H92M50 6V90"/></g><circle cx="50" cy="48" r="6" fill="#d8372f"/></svg>`;
 const SEG=[['Fagiolo','<path d="M9 23C4 10 17 2 27 8C38 13 41 27 33 34C27 39 20 34 21 27C22 21 12 30 9 23Z" fill="#a8432a" stroke="#6b2413" stroke-width="1.5"/><path d="M15 12q6-4 12 1" stroke="#e59a7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'],['Mandarino','<circle cx="21" cy="22" r="17" fill="#ff9a1f" stroke="#c76a00" stroke-width="1.5"/><path d="M21 5q5-5 10-2q-2 6-10 4" fill="#3d9a45"/><path d="M10 17q3-7 9-8" stroke="#ffd08a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'],['Moneta','<circle cx="21" cy="21" r="18" fill="#ffcb2e" stroke="#b98600" stroke-width="2"/><circle cx="21" cy="21" r="13.5" fill="none" stroke="#b98600" stroke-width="1.5"/>'],['Cornetto','<path d="M8 6C20 2 34 8 35 22C35 31 30 38 24 39C29 30 25 20 9 16Z" fill="#e0291f" stroke="#8d120c" stroke-width="1.5"/><path d="M6 5h6v12H6z" fill="#ffcb2e" stroke="#b98600"/>']];
 const segno=i=>`<svg viewBox="0 0 42 42" aria-hidden="true">${SEG[i]?.[1]||SEG[0][1]}</svg>`,seg=()=>rd('gt-segno',0);
+const lucc=a=>`<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="${a?'M7 11V7a5 5 0 0 1 9.6-2':'M7 11V8a5 5 0 0 1 10 0v3'}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="11" width="16" height="11" rx="2.5" fill="currentColor"/></svg>`;
 /* tipo: 'gioco' si tocca, altrimenti si guarda */
 function cartella(card,ci,gioco){const p=S.pl[me],g=Array(27).fill(null);card.forEach((n,i)=>{const[r,c]=SLOT[i];g[r*9+c]=n});const mk=gioco?L.m[ci]||[]:[],w=gioco?p.w[ci]:null;const vuote=[4,4,4];
  if(!gioco)SLOT.forEach(([r,c],i)=>{if(i>=card.length)g[r*9+c]=0});
- const note=[];if(w)w.forEach((a,r)=>{if(a.length)note.push('Riga '+(r+1)+': '+KN[a.at(-1)].toLowerCase()+(bloc(p,ci,r,3)?(S.cfg.riga==='una'?', chiusa':', ora bloccata'):''))});
- return`<div class="cart">${g.map((n,i)=>{const r=i/9|0;if(n===null)return`<i class="${w&&w[r].length?bloc(p,ci,r,3)?'b':'w':''}"></i>`;if(!n)return'<b class="v"></b>';if(!gioco)return`<b>${n}</b>`;const on=mk.includes(n);
-  return`<button data-a="segna" data-v="${ci}:${n}" aria-pressed="${on}" class="${on?'sg':''}" aria-label="${n}${on?', segnato':''}">${on?segno(seg()):''}<span style="${on?'color:#fff;-webkit-text-stroke:3.5px #10203a;paint-order:stroke fill':''}">${n}</span></button>`}).join('')}</div>${note.length?`<p class="nota">${note.join('. ')}.</p>`:''}`}
+ /* lucchetto: la riga ha già dato e la combinazione dopo è vietata; si apre quando i numeri segnati bastano per quella ammessa */
+ const note=[],ch=[0,0,0];if(w)w.forEach((a,r)=>{if(!a.length)return;const u=Math.max(...a),su=u+1,ok=u+2,R='Riga '+(r+1),fatto=KN[u].toLowerCase()+(u>3?' fatta':' fatto');
+  if(u===5||S.cfg.riga==='salta'&&u===4||S.cfg.riga==='una'){ch[r]=u===5?0:1;note.push([ch[r],R+': '+fatto+(u===5?'.':'. Ora segna soltanto, serve per la tombola.')])}
+  else if(!bloc(p,ci,r,su))note.push([0,R+': '+fatto+', puoi continuare.']);
+  else if(S.cfg.riga==='salta'){const n=riga(card,r).filter(x=>mk.includes(x)).length;ch[r]=n>=ok?2:1;note.push([ch[r],R+': '+fatto+'. '+(n>=ok?'Lucchetto aperto: ora vale la '+KN[ok].toLowerCase()+'.':'Niente '+KN[su].toLowerCase()+' qui: segna e aspetta la '+KN[ok].toLowerCase()+'.')])}
+  else{ch[r]=1;note.push([1,R+': '+fatto+'. Segna soltanto: la prossima falla su un’altra riga.'])}});
+ return`<div class="cart">${g.map((n,i)=>{const r=i/9|0;if(n===null)return`<i class="${ch[r]===1?'b':w&&w[r].length?'w':''}">${ch[r]?lucc(ch[r]===2):''}</i>`;if(!n)return'<b class="v"></b>';if(!gioco)return`<b>${n}</b>`;const on=mk.includes(n);
+  return`<button data-a="segna" data-v="${ci}:${n}" aria-pressed="${on}" class="${on?'sg':''}${ch[r]===1?' bl':''}" aria-label="${n}${on?', segnato':''}">${on?segno(seg()):''}<span style="${on?'color:#fff;-webkit-text-stroke:3.5px #10203a;paint-order:stroke fill':''}">${n}</span></button>`}).join('')}</div>${note.map(([c,x])=>`<p class="nota ${c===1?'b':''}">${c?lucc(c===2):''}<span>${x}</span></p>`).join('')}`}
 const tab=()=>{const O=new Set(S.out),u=S.out.at(-1);return`<div class="tab90">${[1,6,31,36,61,66].map(a=>`<div>${[0,10,20].map(d=>[0,1,2,3,4].map(k=>{const n=a+d+k;return`<span class="${n===u&&!S.spin?'ul':O.has(n)?'on':''}">${n}</span>`}).join('')).join('')}</div>`).join('')}</div>`};
 const auB=()=>`<button id="b-audio" class="sn" data-a="audio" aria-label="Voce e suoni" aria-pressed="${auOn()}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${auOn()?'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>'}</svg></button>`;
 const esci=()=>CODE?'':esco?btn('esci2','Sì, chiudi','hot')+btn('resta','No'):btn('esci','Esci');
@@ -466,7 +472,7 @@ app.addEventListener('input',e=>{const k=e.target.dataset.p;if(k){const v=mezzi(
 app.addEventListener('change',e=>{const k=e.target.dataset.p;if(k)e.target.value=num(leggi(k))});
 app.addEventListener('focusin',e=>{if(e.target.dataset.p)e.target.select()});
 function boot(d){if(CODE){S=fresh();const r=rd('gt-ruolo',null);draw();if(r?.c===CODE)entra(r.tv?'tv':'');return}
- S=d?.scr?d:rd('gt-partita',null);if(S?.ver===1&&S.cfg?.p)S=fresh({...fresh().cfg,...S.cfg,pt:[S.cfg.p[6]||50,S.cfg.p[7]||30,...PT.slice(2)]});if(S?.ver===VER&&S.cfg)S.cfg={...fresh().cfg,...S.cfg};if(S?.ver!==VER||!S.cfg||!S.scr)S=fresh();if(S.net&&!NET)S=fresh(S.cfg);S.pausa=1;if(S.lock){const f=S.lock.f;S.scr!=='game'?S.lock=null:lockT=setTimeout(f==='sus'?verdetto:()=>S.left[6]?libera():(fine(),draw()),1500)}if(S.spin){S.spin=0;S.msg='Ruota ferma: si rigira!';S.q=''}draw();if(S.net&&S.scr!=='setup')host()}
+ S=d?.scr?d:rd('gt-partita',null);if(S?.ver===1&&S.cfg?.p)S=fresh({...fresh().cfg,...S.cfg,pt:[S.cfg.p[6]||50,S.cfg.p[7]||30,...PT.slice(2)]});if(S?.cfg&&S.cfg.rv!==2&&S.scr!=='game'){if(S.cfg.riga==='last')S.cfg.riga='salta';S.cfg.rv=2}if(S?.ver===VER&&S.cfg)S.cfg={...fresh().cfg,...S.cfg};if(S?.ver!==VER||!S.cfg||!S.scr)S=fresh();if(S.net&&!NET)S=fresh(S.cfg);S.pausa=1;if(S.lock){const f=S.lock.f;S.scr!=='game'?S.lock=null:lockT=setTimeout(f==='sus'?verdetto:()=>S.left[6]?libera():(fine(),draw()),1500)}if(S.spin){S.spin=0;S.msg='Ruota ferma: si rigira!';S.q=''}draw();if(S.net&&S.scr!=='setup')host()}
 const avvia=d=>{try{boot(d)}catch(e){console.error(e);try{localStorage.removeItem('gt-partita')}catch{}S=fresh();draw()}};
 const H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(avvia):avvia(H?.data);
 }</script></body></html>
